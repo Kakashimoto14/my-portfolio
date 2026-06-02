@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
+import { site } from "@/data/site";
 import "./globals.css";
+import "../components/reactbits/LogoLoop.css";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://aaron-obasanga.vercel.app"),
-  title: "Aaron Obasanga | Full-Stack Web Developer for Websites & Custom Systems",
-  description:
-    "Full-stack web developer building business websites, admin dashboards, e-commerce systems, POS platforms, reservation portals, and SEO-ready web solutions.",
+  metadataBase: new URL("https://aaron-obsanga.vercel.app"),
+  title: site.title,
+  description: site.description,
   keywords: [
     "Full-stack developer",
     "web developer",
@@ -19,14 +20,13 @@ export const metadata: Metadata = {
     "SEO websites",
     "Philippines web developer",
   ],
-  authors: [{ name: "Aaron Obasanga" }],
-  creator: "Aaron Obasanga",
+  authors: [{ name: site.name }],
+  creator: site.name,
   openGraph: {
-    title: "Aaron Obasanga | Full-Stack Web Developer for Websites & Custom Systems",
-    description:
-      "Business websites, admin dashboards, e-commerce systems, POS platforms, reservation portals, and SEO-ready web solutions.",
-    url: "https://aaron-obasanga.vercel.app",
-    siteName: "Aaron Obasanga Portfolio",
+    title: site.title,
+    description: site.description,
+    url: "https://aaron-obsanga.vercel.app",
+    siteName: `${site.name} Portfolio`,
     locale: "en_US",
     type: "website",
     images: [
@@ -34,13 +34,13 @@ export const metadata: Metadata = {
         url: "/og-image.svg",
         width: 1200,
         height: 630,
-        alt: "Aaron Obasanga full-stack web developer portfolio preview",
+        alt: `${site.name} full-stack web developer portfolio preview`,
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Aaron Obasanga | Full-Stack Web Developer for Websites & Custom Systems",
+    title: site.title,
     description:
       "Full-stack web developer building practical web solutions for businesses, schools, and organizations.",
     images: ["/og-image.svg"],

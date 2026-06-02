@@ -1,23 +1,23 @@
-import { projects } from "@/data/projects";
 import { ProjectCard } from "@/components/ui/ProjectCard";
 import { Reveal } from "@/components/ui/Reveal";
-import { SectionHeading } from "@/components/ui/SectionHeading";
+import { SectionHeader } from "@/components/ui/SectionHeader";
+import { projects } from "@/data/projects";
 
 export function FeaturedProjects() {
   return (
     <section id="projects" className="premium-section">
       <div className="premium-container">
         <Reveal>
-          <SectionHeading
+          <SectionHeader
             eyebrow="Selected Projects"
-            title="Case-study previews built around real problems."
-            description="No fake dashboards here. Each project uses verified content and workflow previews unless a real screenshot is added later."
+            title="Systems and websites built for real use"
+            description="Selected projects with real screenshots, live links, and clear workflow value."
           />
         </Reveal>
 
-        <div className="mt-10 space-y-6">
+        <div className="mt-10 space-y-8">
           {projects.map((project, index) => (
-            <Reveal key={project.slug} delay={index * 0.04}>
+            <Reveal key={project.slug} delay={index * 0.05}>
               <ProjectCard project={project} index={index} />
             </Reveal>
           ))}

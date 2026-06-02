@@ -1,50 +1,73 @@
 "use client";
 
 import { Github, Linkedin, Mail, MessageCircle, Send } from "lucide-react";
-import type { ReactNode } from "react";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { Reveal } from "@/components/ui/Reveal";
-import { SectionHeading } from "@/components/ui/SectionHeading";
-import { site } from "@/data/site";
+import { SectionHeader } from "@/components/ui/SectionHeader";
+import {
+  TODO_CONTACT_EMAIL,
+  contactBudgetRanges,
+  contactProjectTypes,
+  contactTimelines,
+  site,
+} from "@/data/site";
 
-const projectTypes = [
-  "Business Website",
-  "SEO Website",
-  "Custom System",
-  "E-Commerce",
-  "POS System",
-  "Reservation System",
-  "Maintenance",
-  "Developer Opportunity",
-];
+type StatusMessage = {
+  type: "idle" | "warning" | "success";
+  text: string;
+};
 
-const budgetRanges = [
-  "Not sure yet",
-  "\u20B15,000 - \u20B110,000",
-  "\u20B110,000 - \u20B125,000",
-  "\u20B125,000 - \u20B150,000",
-  "\u20B150,000+",
-];
-
-const timelines = [
-  "Not sure yet",
-  "As soon as possible",
-  "Within 2-4 weeks",
-  "Within 1-2 months",
-  "Flexible timeline",
-];
+const fieldClassName =
+  "mt-2 w-full rounded-[1.2rem] border border-white/10 bg-white/[0.03] px-4 py-3.5 text-sm text-white placeholder:text-white/28 transition focus:border-white/20";
 
 export function Contact() {
-  const [submitted, setSubmitted] = useState(false);
+  const [statusMessage, setStatusMessage] = useState<StatusMessage>({
+    type: "idle",
+    text: "Preview mode: a real backend endpoint is not connected yet.",
+  });
+
+  const canUseEmailFallback = useMemo(
+    () => site.email.length > 0 && site.email !== TODO_CONTACT_EMAIL,
+    [],
+  );
+
+  function handleSubmit(formData: FormData) {
+    if (!canUseEmailFallback) {
+      setStatusMessage({
+        type: "warning",
+        text: "Replace the placeholder email in data/site.ts to enable the mailto fallback for this form.",
+      });
+      return;
+    }
+
+    const subject = `[Portfolio Inquiry] ${String(formData.get("projectType") || "New project")}`;
+    const body = [
+      `Name: ${String(formData.get("name") || "")}`,
+      `Email: ${String(formData.get("email") || "")}`,
+      `Project Type: ${String(formData.get("projectType") || "")}`,
+      `Budget Range: ${String(formData.get("budget") || "")}`,
+      `Timeline: ${String(formData.get("timeline") || "")}`,
+      "",
+      `Message:`,
+      `${String(formData.get("message") || "")}`,
+    ].join("\n");
+
+    const mailtoUrl = `mailto:${site.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    window.location.href = mailtoUrl;
+    setStatusMessage({
+      type: "success",
+      text: "Email draft opened. Replace the placeholder contact details with your real email before publishing.",
+    });
+  }
 
   return (
-    <section id="contact" className="px-5 py-16 lg:px-8 lg:py-20">
+    <section id="contact" className="premium-section">
       <div className="premium-container">
-        <div className="rounded-[2rem] border border-white/10 bg-white/[0.045] p-5 sm:p-6 lg:p-8">
-          <div className="grid gap-8 lg:grid-cols-[0.82fr_1.18fr]">
+        <div className="section-rule pt-5">
+          <div className="grid gap-8 lg:grid-cols-[0.84fr_1.16fr] lg:gap-10">
             <Reveal>
               <div>
-                <SectionHeading
+                <SectionHeader
                   eyebrow="Contact"
                   title="Have a website or system idea?"
                   description="Tell me what you need built, what problem it should solve, and your target timeline."
@@ -52,84 +75,92 @@ export function Contact() {
 
                 <div className="mt-7 grid gap-3">
                   <ContactLink
-                    icon={<Mail size={18} aria-hidden="true" />}
+                    icon={<Mail className="h-4 w-4" />}
                     label="Email"
-                    value={site.email}
+                    value={canUseEmailFallback ? site.email : "Add your email in data/site.ts"}
                     href={`mailto:${site.email}`}
+                    placeholder={!canUseEmailFallback}
                   />
                   <ContactLink
-                    icon={<Github size={18} aria-hidden="true" />}
+                    icon={<Github className="h-4 w-4" />}
                     label="GitHub"
                     value="github.com/Kakashimoto14"
                     href={site.github}
                   />
                   <ContactLink
-                    icon={<Linkedin size={18} aria-hidden="true" />}
+                    icon={<Linkedin className="h-4 w-4" />}
                     label="LinkedIn"
-                    value="Add LinkedIn profile URL"
+                    value={site.linkedin === "#" ? "Add LinkedIn profile URL" : site.linkedin}
                     href={site.linkedin}
-                    placeholder
+                    placeholder={site.linkedin === "#"}
                   />
                   <ContactLink
-                    icon={<MessageCircle size={18} aria-hidden="true" />}
+                    icon={<MessageCircle className="h-4 w-4" />}
                     label="Facebook / Messenger"
-                    value="Add Facebook or Messenger link"
+                    value={site.facebook === "#" ? "Add Facebook or Messenger link" : site.facebook}
                     href={site.facebook}
-                    placeholder
+                    placeholder={site.facebook === "#"}
                   />
                 </div>
 
-                <a
-                  href={`mailto:${site.email}`}
-                  className="mt-5 inline-flex rounded-full border border-white/10 bg-white/[0.04] px-4 py-2.5 text-sm font-semibold text-ink-100 transition hover:border-sky-200/[0.35] hover:bg-white/[0.07]"
-                >
-                  Email fallback
-                </a>
+                <p className="mt-5 text-sm leading-7 text-white/44">
+                  {/* TODO: Replace placeholder contact links in data/site.ts before production deployment. */}
+                  If you want this form to open a real email draft today, replace the placeholder
+                  email in <code>data/site.ts</code>.
+                </p>
               </div>
             </Reveal>
 
             <Reveal delay={0.08}>
-              <form
-                className="rounded-[1.75rem] border border-white/10 bg-[#0d1a2b] p-5 sm:p-6"
-                onSubmit={(event) => {
-                  event.preventDefault();
-                  setSubmitted(true);
-                }}
-              >
+              <form className="rounded-[1.7rem] border border-white/10 bg-[#050505] p-5 sm:p-6" action={handleSubmit}>
                 {/* TODO: Connect this form to Formspree, Resend, EmailJS, or a backend API route before production use. */}
                 <div className="grid gap-4 sm:grid-cols-2">
                   <Field label="Name">
-                    <input name="name" type="text" autoComplete="name" className={fieldClassName} placeholder="Your name" />
+                    <input
+                      required
+                      name="name"
+                      type="text"
+                      autoComplete="name"
+                      className={fieldClassName}
+                      placeholder="Your name"
+                    />
                   </Field>
                   <Field label="Email">
-                    <input name="email" type="email" autoComplete="email" className={fieldClassName} placeholder="you@example.com" />
+                    <input
+                      required
+                      name="email"
+                      type="email"
+                      autoComplete="email"
+                      className={fieldClassName}
+                      placeholder="you@example.com"
+                    />
                   </Field>
                   <Field label="Project Type">
-                    <select name="projectType" className={fieldClassName} defaultValue="">
+                    <select name="projectType" className={fieldClassName} defaultValue="" required>
                       <option value="" disabled>
                         Select project type
                       </option>
-                      {projectTypes.map((type) => (
-                        <option key={type}>{type}</option>
+                      {contactProjectTypes.map((projectType) => (
+                        <option key={projectType}>{projectType}</option>
                       ))}
                     </select>
                   </Field>
                   <Field label="Budget Range">
-                    <select name="budget" className={fieldClassName} defaultValue="">
+                    <select name="budget" className={fieldClassName} defaultValue="" required>
                       <option value="" disabled>
                         Select budget range
                       </option>
-                      {budgetRanges.map((range) => (
-                        <option key={range}>{range}</option>
+                      {contactBudgetRanges.map((budgetRange) => (
+                        <option key={budgetRange}>{budgetRange}</option>
                       ))}
                     </select>
                   </Field>
                   <Field label="Timeline" className="sm:col-span-2">
-                    <select name="timeline" className={fieldClassName} defaultValue="">
+                    <select name="timeline" className={fieldClassName} defaultValue="" required>
                       <option value="" disabled>
                         Select target timeline
                       </option>
-                      {timelines.map((timeline) => (
+                      {contactTimelines.map((timeline) => (
                         <option key={timeline}>{timeline}</option>
                       ))}
                     </select>
@@ -138,31 +169,38 @@ export function Contact() {
 
                 <Field label="Message" className="mt-4">
                   <textarea
+                    required
                     name="message"
                     rows={6}
                     className={`${fieldClassName} resize-y`}
-                    placeholder="Tell me about the website, system, role, or workflow you want to build."
+                    placeholder="Tell me what you need built, what workflow it should support, and your target timeline."
                   />
                 </Field>
 
-                <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center">
+                <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                   <button
                     type="submit"
-                    className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-sky-200 px-5 py-3 text-sm font-semibold text-ink-950 transition hover:bg-white sm:w-auto"
+                    className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-semibold text-black transition hover:-translate-y-0.5"
                   >
-                    <Send size={17} aria-hidden="true" />
-                    Send Inquiry
+                    <Send className="h-4 w-4" />
+                    Open Email Draft
                   </button>
-                  <p className="text-xs leading-5 text-ink-500">
-                    Preview mode: this form does not send yet. Use email fallback for now.
+                  <p className="max-w-sm text-xs leading-6 text-white/38">
+                    Honest preview mode: no fake success states, and no hidden backend yet.
                   </p>
                 </div>
 
-                {submitted ? (
-                  <p className="mt-4 rounded-2xl border border-emerald-200/20 bg-emerald-200/[0.08] px-4 py-3 text-sm text-emerald-100">
-                    Form preview submitted locally. Connect a form service or backend API before production use.
-                  </p>
-                ) : null}
+                <div
+                  className={`mt-5 rounded-[1.4rem] border px-4 py-3 text-sm ${
+                    statusMessage.type === "success"
+                      ? "border-emerald-400/20 bg-emerald-400/[0.08] text-emerald-100"
+                      : statusMessage.type === "warning"
+                        ? "border-amber-300/20 bg-amber-300/[0.08] text-amber-100"
+                        : "border-white/10 bg-white/[0.03] text-white/50"
+                  }`}
+                >
+                  {statusMessage.text}
+                </div>
               </form>
             </Reveal>
           </div>
@@ -172,48 +210,51 @@ export function Contact() {
   );
 }
 
-const fieldClassName =
-  "mt-2 w-full rounded-2xl border border-white/10 bg-white/[0.045] px-4 py-3 text-sm text-ink-100 placeholder:text-ink-500 transition focus:border-sky-200";
-
 type FieldProps = {
   label: string;
-  children: ReactNode;
+  children: React.ReactNode;
   className?: string;
 };
 
 function Field({ label, children, className = "" }: FieldProps) {
   return (
     <label className={`block ${className}`}>
-      <span className="text-sm font-medium text-ink-200">{label}</span>
+      <span className="text-sm font-medium text-white/84">{label}</span>
       {children}
     </label>
   );
 }
 
 type ContactLinkProps = {
-  icon: ReactNode;
+  icon: React.ReactNode;
   label: string;
   value: string;
   href: string;
   placeholder?: boolean;
 };
 
-function ContactLink({ icon, label, value, href, placeholder = false }: ContactLinkProps) {
+function ContactLink({
+  icon,
+  label,
+  value,
+  href,
+  placeholder = false,
+}: ContactLinkProps) {
   const content = (
     <>
-      <span className="grid h-11 w-11 place-items-center rounded-full border border-sky-200/15 bg-sky-200/[0.08] text-sky-100">
+      <span className="grid h-11 w-11 place-items-center rounded-full border border-white/10 bg-white/[0.04] text-white/72">
         {icon}
       </span>
       <span>
-        <span className="block text-sm font-semibold text-ink-100">{label}</span>
-        <span className="block text-sm text-ink-400">{value}</span>
+        <span className="block text-sm font-semibold text-white">{label}</span>
+        <span className="mt-1 block text-sm text-white/54">{value}</span>
       </span>
     </>
   );
 
   if (placeholder) {
     return (
-      <div className="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.035] p-4">
+      <div className="flex items-center gap-3 rounded-[1.35rem] border border-white/10 bg-white/[0.025] p-4">
         {content}
       </div>
     );
@@ -224,7 +265,7 @@ function ContactLink({ icon, label, value, href, placeholder = false }: ContactL
       href={href}
       target={href.startsWith("http") ? "_blank" : undefined}
       rel={href.startsWith("http") ? "noreferrer" : undefined}
-      className="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.035] p-4 transition hover:border-sky-200/[0.35] hover:bg-white/[0.055]"
+      className="flex items-center gap-3 rounded-[1.35rem] border border-white/10 bg-white/[0.025] p-4 transition hover:border-white/18 hover:bg-white/[0.04]"
     >
       {content}
     </a>

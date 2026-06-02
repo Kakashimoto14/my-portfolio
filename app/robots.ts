@@ -6,6 +6,6 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: "*",
       allow: "/",
     },
-    sitemap: "https://aaron-obasanga.vercel.app/sitemap.xml",
+    sitemap: "https://aaron-obsanga.vercel.app/sitemap.xml",
   };
 }

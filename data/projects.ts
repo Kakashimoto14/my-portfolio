@@ -3,6 +3,8 @@ export type ProjectStatus =
   | "Functional system with ongoing feature improvements"
   | "Project preview";
 
+export type ProjectVisualType = "screenshot" | "workflow" | "concept";
+
 export type Project = {
   slug: string;
   name: string;
@@ -17,7 +19,7 @@ export type Project = {
   improvementFocus?: string;
   liveUrl?: string;
   githubUrl?: string;
-  visualType: "workflow" | "screenshot" | "concept";
+  visualType: ProjectVisualType;
   visualTheme: "comport" | "dcart" | "cafe-pos" | "catering";
   screenshotPath?: string;
   workflowSteps: string[];
@@ -36,16 +38,16 @@ export const projects: Project[] = [
     problem:
       "Manual laboratory reservation processes can lead to unclear availability, scheduling conflicts, and difficult record tracking.",
     solution:
-      "A role-based reservation portal that supports student reservation requests, schedule management, user access, notifications, reports, and AI-assisted support.",
+      "A role-based reservation portal that supports student reservation requests, schedule management, user access, notifications, reports, and AI-assisted support where available.",
     verifiedFeatures: [
-      "Role-based access for admin, laboratory staff, and students",
-      "Student reservation workflow",
+      "Role-based access",
+      "Reservation workflow",
       "Schedule and laboratory management",
-      "Admin, staff, and student portal pages",
-      "Authentication with email verification",
-      "Notifications and live notification stream",
-      "Reports and CSV export",
-      "Authenticated ComPort reservation assistant",
+      "Admin, staff, and student portal features",
+      "Authentication",
+      "Notifications",
+      "Reports",
+      "ComPort AI assistant",
     ],
     techStack: [
       "React",
@@ -58,16 +60,21 @@ export const projects: Project[] = [
       "Tailwind CSS",
     ],
     myRole: "Full-stack developer",
-    improvementFocus: "Security hardening and ComPort AI improvements",
+    improvementFocus: "Security and ComPort AI improvements",
     liveUrl: "https://comlabreservation.app",
     githubUrl: "https://github.com/Kakashimoto14/comlab-reservation-system",
-    visualType: "workflow",
+    visualType: "screenshot",
     visualTheme: "comport",
     screenshotPath: "/projects/comport-dashboard.png",
-    workflowSteps: ["Student request", "Schedule check", "Staff/admin review", "Reservation record"],
+    workflowSteps: [
+      "Student request",
+      "Schedule check",
+      "Staff and admin review",
+      "Reservation record",
+    ],
     evidenceNotes:
-      "Verified from README plus frontend pages, backend routes, services, validations, and Prisma schema in the repository audit.",
-    accent: "56, 189, 248",
+      "Live link and repository were referenced in the brief. The portfolio copy is limited to the verified scope provided for this refresh.",
+    accent: "125, 211, 252",
   },
   {
     slug: "dcart-grocery-ecommerce-management-system",
@@ -82,12 +89,11 @@ export const projects: Project[] = [
       "A full-stack e-commerce management system designed for Decolores Grocery Store with ordering, inventory, order monitoring, and strict Rodriguez, Rizal delivery validation.",
     verifiedFeatures: [
       "Product catalog",
-      "Cart creation and updates",
-      "Checkout from cart contents",
+      "Cart and checkout",
       "Rodriguez, Rizal delivery-area validation",
-      "Order history and order tracking",
-      "Inventory and stock visibility",
-      "Admin product and order management",
+      "Order monitoring",
+      "Inventory management",
+      "Admin and product management",
       "Customer ordering workflow",
     ],
     techStack: [
@@ -98,19 +104,23 @@ export const projects: Project[] = [
       "Prisma",
       "Tailwind CSS",
       "JWT Auth",
-      "Socket.IO",
     ],
     myRole: "Full-stack developer",
     improvementFocus: "Robustness and order process improvements",
     liveUrl: "https://d-cartt.vercel.app/",
     githubUrl: "https://github.com/Kakashimoto14/D-CART",
-    visualType: "workflow",
+    visualType: "screenshot",
     visualTheme: "dcart",
     screenshotPath: "/projects/dcart-dashboard.png",
-    workflowSteps: ["Browse products", "Cart", "Rodriguez address check", "Order monitoring"],
+    workflowSteps: [
+      "Browse products",
+      "Cart",
+      "Address check",
+      "Order monitoring",
+    ],
     evidenceNotes:
-      "Verified from README plus frontend pages, API clients, backend routes, services, and Prisma schema in the repository audit.",
-    accent: "34, 197, 94",
+      "A local project screenshot is available in this portfolio repository and is used for the homepage preview.",
+    accent: "96, 165, 250",
   },
   {
     slug: "cafe-pos-web-based-point-of-sale-system",
@@ -122,14 +132,14 @@ export const projects: Project[] = [
     problem:
       "Cafes need a simple system to process orders, manage products, generate receipts, and track sales or inventory activity.",
     solution:
-      "A web-based POS system with order processing, catalog management, inventory-linked recipes, receipt handling, reporting, and staff access control.",
+      "A web-based POS system with order processing, catalog management, inventory-linked recipes where available, receipt handling, reporting, and staff access control.",
     verifiedFeatures: [
       "POS order flow",
-      "Product and category management",
-      "Receipt handling and receipt page",
-      "Sales reporting",
+      "Product and catalog management",
+      "Receipt handling",
+      "Reporting",
       "Staff access control",
-      "Inventory, recipes, stock movement, and add-ons",
+      "Inventory-linked recipes where available",
     ],
     techStack: [
       "React",
@@ -139,19 +149,23 @@ export const projects: Project[] = [
       "Tailwind CSS",
       "Zustand",
       "React Query",
-      "Edge Functions",
     ],
     myRole: "Full-stack developer",
     improvementFocus: "Completing and polishing remaining features",
     liveUrl: "https://cozy-cafe-pos.vercel.app/",
     githubUrl: "https://github.com/Kakashimoto14/cafe-pos",
-    visualType: "workflow",
+    visualType: "screenshot",
     visualTheme: "cafe-pos",
     screenshotPath: "/projects/cafe-pos.png",
-    workflowSteps: ["Create order", "Generate receipt", "Update inventory", "View reports"],
+    workflowSteps: [
+      "Create order",
+      "Receipt",
+      "Inventory",
+      "Reports",
+    ],
     evidenceNotes:
-      "Verified from README plus active frontend pages, Supabase data-access code, migrations, and Edge Function references in the repository audit.",
-    accent: "14, 165, 233",
+      "A local project screenshot is available in this portfolio repository and is used for the homepage preview.",
+    accent: "56, 189, 248",
   },
   {
     slug: "business-website-catering-service",
@@ -163,22 +177,33 @@ export const projects: Project[] = [
     problem:
       "Small businesses need a professional website to showcase services and make it easier for customers to contact them.",
     solution:
-      "A responsive business website structure with service sections, gallery/contact areas, and basic SEO setup.",
+      "A responsive business website structure with service sections, contact areas, and basic SEO setup.",
     verifiedFeatures: [
       "Responsive layout",
-      "Services/packages section",
+      "Services and packages section",
       "Contact information",
       "Basic SEO structure",
     ],
-    techStack: ["React", "Responsive Design", "Business Website", "SEO Setup", "Vercel"],
-    myRole: "Frontend/business website developer",
-    improvementFocus: "Replace preview content with real client screenshots and confirmed live link when available",
+    techStack: [
+      "React",
+      "Responsive Design",
+      "Business Website",
+      "SEO Setup",
+      "Vercel",
+    ],
+    myRole: "Frontend and business website developer",
+    improvementFocus:
+      "Replace the workflow preview with real client visuals or a confirmed live link when they are available.",
     visualType: "concept",
     visualTheme: "catering",
-    screenshotPath: "/projects/catering-website.png",
-    workflowSteps: ["Homepage", "Services", "Gallery/contact", "Basic SEO"],
+    workflowSteps: [
+      "Homepage",
+      "Services",
+      "Contact",
+      "SEO setup",
+    ],
     evidenceNotes:
-      "No public repository was provided for audit. Keep as project preview until live link, screenshots, or source files are available.",
-    accent: "125, 211, 252",
+      "This stays labeled as a project preview because no public repository or local screenshot was supplied in this workspace.",
+    accent: "167, 243, 208",
   },
 ];

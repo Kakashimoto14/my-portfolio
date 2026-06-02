@@ -9,13 +9,15 @@ import { Process } from "@/components/sections/Process";
 import { Services } from "@/components/sections/Services";
 import { Skills } from "@/components/sections/Skills";
 import { Stats } from "@/components/sections/Stats";
+import { TechLogoLoop } from "@/components/sections/TechLogoLoop";
 
 export default function Home() {
   return (
     <>
       <Navbar />
-      <main className="relative overflow-hidden">
+      <main className="page-shell">
         <Hero />
+        <TechLogoLoop />
         <Stats />
         <FeaturedProjects />
         <Services />

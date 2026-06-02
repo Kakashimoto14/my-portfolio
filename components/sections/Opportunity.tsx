@@ -1,61 +1,61 @@
-import { Github, Mail } from "lucide-react";
-import Link from "next/link";
+import { Download, Github, Mail } from "lucide-react";
+import { PremiumButton } from "@/components/ui/PremiumButton";
 import { Reveal } from "@/components/ui/Reveal";
 import { site } from "@/data/site";
 
 export function Opportunity() {
-  const resumeReady = false;
-
   return (
-    <section className="premium-section">
+    <section id="opportunities" className="premium-section pt-3">
       <div className="premium-container">
         <Reveal>
-          <div className="rounded-[2rem] border border-sky-200/[0.16] bg-sky-200/[0.07] p-6 lg:p-8">
-            <div className="grid gap-6 lg:grid-cols-[1fr_0.72fr] lg:items-center">
+          <div className="section-rule pt-5">
+            <div className="grid gap-8 border-y border-white/10 py-8 lg:grid-cols-[1fr_0.8fr] lg:items-end">
               <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-sky-100">
+                <p className="font-mono text-[0.72rem] uppercase tracking-[0.28em] text-white/38">
                   Resume / Opportunities
                 </p>
-                <h2 className="mt-3 text-3xl font-semibold tracking-tight text-ink-100 sm:text-4xl">
+                <h2 className="font-display mt-4 text-3xl font-semibold tracking-[-0.05em] text-white sm:text-4xl lg:max-w-3xl">
                   Open to freelance projects and developer opportunities.
                 </h2>
-                <p className="mt-4 max-w-3xl text-base leading-8 text-ink-300">
+                <p className="mt-5 max-w-3xl text-base leading-8 text-white/60">
                   I&apos;m open to building websites or custom systems for businesses, and I&apos;m
-                  also open to junior/full-stack developer roles where I can contribute to frontend,
-                  backend, database-backed systems, dashboards, and business web applications.
+                  also open to junior or full-stack developer roles where I can contribute to
+                  frontend, backend, database-backed systems, dashboards, and business web
+                  applications.
                 </p>
               </div>
 
-              <div className="flex flex-col gap-3 sm:flex-row lg:justify-end">
-                {resumeReady ? (
-                  <a
-                    href="/resume.pdf"
-                    className="inline-flex items-center justify-center rounded-full bg-sky-200 px-4 py-2.5 text-sm font-semibold text-ink-950 transition hover:bg-white"
+              <div className="flex flex-col gap-3 lg:items-end">
+                <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap lg:justify-end">
+                  <PremiumButton
+                    href={site.resumeReady ? site.resumePath : undefined}
+                    disabled={!site.resumeReady}
+                    download
                   >
-                    Download Resume
-                  </a>
-                ) : (
-                  <span className="inline-flex items-center justify-center rounded-full border border-white/10 px-4 py-2.5 text-sm font-semibold text-ink-500">
-                    Resume Coming Soon
-                  </span>
-                )}
-                {/* TODO: Add public/resume.pdf and set resumeReady to true when the resume is finalized. */}
-                <a
-                  href={site.github}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center justify-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-4 py-2.5 text-sm font-semibold text-ink-100 transition hover:border-sky-200/35 hover:bg-white/[0.07]"
-                >
-                  <Github size={16} aria-hidden="true" />
-                  View GitHub
-                </a>
-                <Link
-                  href="#contact"
-                  className="inline-flex items-center justify-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-4 py-2.5 text-sm font-semibold text-ink-100 transition hover:border-sky-200/35 hover:bg-white/[0.07]"
-                >
-                  <Mail size={16} aria-hidden="true" />
-                  Contact Me
-                </Link>
+                    <span className="flex items-center gap-2">
+                      <Download className="h-4 w-4" />
+                      {site.resumeReady ? "Download Resume" : "Resume Coming Soon"}
+                    </span>
+                  </PremiumButton>
+                  <PremiumButton href={site.github} variant="secondary" external>
+                    <span className="flex items-center gap-2">
+                      <Github className="h-4 w-4" />
+                      View GitHub
+                    </span>
+                  </PremiumButton>
+                  <PremiumButton href="#contact" variant="secondary">
+                    <span className="flex items-center gap-2">
+                      <Mail className="h-4 w-4" />
+                      Contact Me
+                    </span>
+                  </PremiumButton>
+                </div>
+                {/* TODO: Add public/resume.pdf and set resumeReady to true in data/site.ts when the resume is finalized. */}
+                {!site.resumeReady ? (
+                  <p className="text-sm text-white/40">
+                    Resume placeholder stays visible until a final PDF is added.
+                  </p>
+                ) : null}
               </div>
             </div>
           </div>

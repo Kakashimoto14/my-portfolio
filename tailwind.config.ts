@@ -9,24 +9,33 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        ink: {
-          950: "#020617",
-          900: "#0f172a",
-          850: "#111827",
-          800: "#1e293b",
-          700: "#334155",
-          500: "#64748b",
-          400: "#94a3b8",
-          100: "#f8fafc",
+        obsidian: {
+          950: "#030303",
+          900: "#050505",
+          850: "#080808",
+          800: "#0a0a0a",
+          750: "#0d0d0d",
+          700: "#121212",
+          600: "#1a1a1a",
+          500: "#737373",
+          400: "#a3a3a3",
+          300: "#d4d4d4",
+          100: "#f5f5f5",
         },
         accent: {
+          DEFAULT: "#f5f5f5",
+          soft: "#c8ecff",
+          cyan: "#7dd3fc",
           blue: "#38bdf8",
-          green: "#22c55e",
         },
       },
       boxShadow: {
-        glow: "0 0 60px rgba(56, 189, 248, 0.14)",
-        card: "0 20px 60px rgba(2, 6, 23, 0.36)",
+        panel: "0 34px 80px rgba(0, 0, 0, 0.45)",
+        glow: "0 0 90px rgba(125, 211, 252, 0.16)",
+      },
+      backgroundImage: {
+        "light-line":
+          "linear-gradient(90deg, transparent, rgba(255,255,255,0.16), transparent)",
       },
     },
   },

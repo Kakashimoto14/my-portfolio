@@ -1,51 +1,52 @@
-import { ArrowUp, Github } from "lucide-react";
-import Link from "next/link";
-import { site } from "@/data/site";
-
-const footerLinks = [
-  { label: "Projects", href: "#projects" },
-  { label: "Services", href: "#services" },
-  { label: "About", href: "#about" },
-  { label: "Skills", href: "#skills" },
-  { label: "Contact", href: "#contact" },
-];
+import { ArrowUpRight } from "lucide-react";
+import { navigation, site } from "@/data/site";
 
 export function Footer() {
   return (
-    <footer className="border-t border-white/10 px-5 py-8 lg:px-8">
-      <div className="premium-container flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
-        <div>
-          <p className="text-sm font-semibold text-ink-100">{site.name}</p>
-          <p className="mt-1 max-w-xl text-sm text-ink-400">
-            Full-stack web developer building practical websites and custom systems for real workflows.
+    <footer className="border-t border-white/10 py-8">
+      <div className="premium-container flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+        <div className="max-w-2xl">
+          <p className="font-display text-2xl font-semibold tracking-[-0.04em] text-white">
+            {site.name}
           </p>
-          <p className="mt-2 text-xs text-ink-500">Built with Next.js, TypeScript, Tailwind CSS, and Framer Motion.</p>
+          <p className="mt-3 text-sm leading-7 text-white/54">
+            Full-stack web developer building clean websites and custom systems with practical,
+            business-ready thinking.
+          </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="flex flex-col gap-4 lg:items-end">
           <nav aria-label="Footer navigation" className="flex flex-wrap gap-3">
-            {footerLinks.map((link) => (
-              <Link key={link.href} href={link.href} className="text-sm text-ink-400 transition hover:text-ink-100">
-                {link.label}
-              </Link>
-            ))}
+            {navigation
+              .filter((item) => item.id !== "home")
+              .map((item) => (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  className="text-sm text-white/48 transition hover:text-white"
+                >
+                  {item.label}
+                </a>
+              ))}
           </nav>
-          <a
-            href={site.github}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/10 text-ink-300 transition hover:border-sky-200/[0.35] hover:text-sky-100"
-            aria-label="Open Aaron Obasanga GitHub profile"
-          >
-            <Github size={17} aria-hidden="true" />
-          </a>
-          <Link
-            href="#home"
-            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/10 text-ink-300 transition hover:border-sky-200/[0.35] hover:text-sky-100"
-            aria-label="Back to top"
-          >
-            <ArrowUp size={17} aria-hidden="true" />
-          </Link>
+          <div className="flex flex-wrap gap-3">
+            <a
+              href={site.github}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2 rounded-full border border-white/10 px-4 py-2.5 text-sm font-medium text-white/72 transition hover:border-white/18 hover:text-white"
+            >
+              GitHub
+              <ArrowUpRight className="h-4 w-4" />
+            </a>
+            <a
+              href="#home"
+              className="inline-flex items-center gap-2 rounded-full border border-white/10 px-4 py-2.5 text-sm font-medium text-white/72 transition hover:border-white/18 hover:text-white"
+            >
+              Back to top
+              <ArrowUpRight className="h-4 w-4" />
+            </a>
+          </div>
         </div>
       </div>
     </footer>
