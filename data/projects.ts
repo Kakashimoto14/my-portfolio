@@ -15,8 +15,6 @@ export type Project = {
   kind: string;
   /** One sentence, shown beside the preview. */
   summary: string;
-  /** Used for borders, focus and highlights while this project is on screen. */
-  accent: string;
   status: string;
   problem: string;
   solution: string;
@@ -55,7 +53,6 @@ export const projects: Project[] = [
     name: "SuweldoPulse",
     kind: "Payroll and shift tracker",
     summary: "Log a shift and see your real Philippine take-home pay, after SSS, PhilHealth, Pag-IBIG and tax.",
-    accent: "#8b93ff",
     status: "Live on web and Android",
     problem:
       "Hourly and part-time workers in the Philippines often find out what they earned on payday, with no easy way to check the night differential, holiday rates or deductions.",
@@ -99,7 +96,6 @@ export const projects: Project[] = [
     name: "ClassSync",
     kind: "University scheduling system",
     summary: "Generates conflict-free class timetables with a constraint solver, then publishes them to students, teachers and admins.",
-    accent: "#f4637a",
     status: "In active development",
     problem:
       "Building a term timetable by hand means juggling rooms, instructors, sections and availability at the same time, and one late change can break the rest.",
@@ -144,7 +140,6 @@ export const projects: Project[] = [
     name: "ComPort",
     kind: "Computer lab reservations",
     summary: "Students reserve a whole laboratory or a single PC, and staff approve requests against a published schedule.",
-    accent: "#76a5ff",
     status: "Live",
     problem:
       "Lab bookings handled by hand lead to unclear availability, double bookings and records that are hard to trace.",
@@ -187,7 +182,6 @@ export const projects: Project[] = [
     name: "IronPulse",
     kind: "Offline workout tutor",
     summary: "An Android strength coach with 3D anatomical guides that runs with no connection at all.",
-    accent: "#ff6a4d",
     status: "Android release",
     problem:
       "Most workout apps need an account and a signal, and few show which muscles a lift should be working.",
@@ -230,7 +224,6 @@ export const projects: Project[] = [
     name: "Laine",
     kind: "Private health tracker",
     summary: "A cycle tracker that keeps health data encrypted on the phone, with predictions computed on the device.",
-    accent: "#f390a8",
     status: "Pre-release, v0.9",
     problem:
       "Reproductive health data is among the most sensitive a phone can hold, yet many trackers send it to a server.",
@@ -272,7 +265,6 @@ export const projects: Project[] = [
     name: "Attendo",
     kind: "QR attendance",
     summary: "Instructors open a session, students scan a code that expires in 30 seconds, and the record is ready to export.",
-    accent: "#45aef8",
     status: "Live, capstone project",
     problem:
       "Paper attendance takes class time, and a static QR code can be photographed and shared with someone who is not in the room.",
@@ -316,7 +308,6 @@ export const projects: Project[] = [
     name: "Cozy Cafe POS",
     kind: "Point of sale",
     summary: "Order entry, receipts, recipes linked to stock and sales reports for a small cafe.",
-    accent: "#dfa874",
     status: "Live, still adding features",
     problem:
       "Handwritten orders and separate calculators slow down the counter and make daily sales and stock hard to reconcile.",
@@ -351,7 +342,6 @@ export const projects: Project[] = [
     name: "D'Cart",
     kind: "Grocery ordering",
     summary: "Online ordering and store operations for a grocery that delivers only within Rodriguez, Rizal.",
-    accent: "#ff8a5c",
     status: "Live",
     problem:
       "A local grocery needed to take orders online without accepting deliveries it could not fulfill.",

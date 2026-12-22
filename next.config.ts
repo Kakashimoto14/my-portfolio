@@ -35,7 +35,7 @@ const nextConfig: NextConfig = {
         destination: "/work/cafe-pos",
         permanent: true,
       },
-      { source: "/projects/business-website-catering-service", destination: "/", permanent: true },
+      { source: "/projects/business-website-catering-service", destination: "/work", permanent: true },
     ];
   },
 };

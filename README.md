@@ -21,6 +21,7 @@ The build downloads the Archivo font from Google Fonts once and serves it from y
 | --- | --- |
 | Projects, screenshots, links | `data/projects.ts` and `public/projects/` |
 | Name, email, social links, resume | `data/site.ts` |
+| Home page services, steps and featured projects | `data/home.ts` |
 | Rows in the tools table | `lib/stack.ts` (the marks come from each project's `stack`) |
 
 `resume` and `linkedin` in `data/site.ts` are `null`, and their links stay hidden until you set them.
@@ -39,4 +40,4 @@ Requests are validated on the server, limited to 5 per IP address every 10 minut
 
 ## Layout
 
-From 1024 × 688 up, the site is a single screen that does not scroll. Smaller or zoomed windows switch to normal scrolling. The breakpoint is the `fit` variant in `app/globals.css`.
+The home page scrolls, from introduction to work, services, process and contact. The Work, project and About pages mark their root with `data-fit`: from 1024 × 688 up each is a single screen that does not scroll. Smaller or zoomed windows switch to normal scrolling. The breakpoint is the `fit` variant in `app/globals.css`.

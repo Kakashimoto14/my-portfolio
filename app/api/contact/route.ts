@@ -1,4 +1,4 @@
-import { type ContactResponse, validateContact } from "@/lib/contact";
+import { type ContactResponse, subjectFor, validateContact } from "@/lib/contact";
 import { createRateLimiter } from "@/lib/rate-limit";
 
 const MAX_BODY_BYTES = 20_000;
@@ -60,7 +60,7 @@ export async function POST(request: Request): Promise<Response> {
         from: CONTACT_FROM,
         to: CONTACT_TO,
         reply_to: email,
-        subject: `Portfolio message from ${name}`,
+        subject: subjectFor(result.data),
         text: `From: ${name} <${email}>\n\n${message}`,
       }),
       signal: AbortSignal.timeout(10_000),

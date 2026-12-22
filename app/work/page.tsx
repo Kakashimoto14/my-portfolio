@@ -1,0 +1,40 @@
+import type { Metadata } from "next";
+import { WorkIndex } from "@/components/WorkIndex";
+import { alsoBuilt, projects } from "@/data/projects";
+
+export const metadata: Metadata = {
+  title: "Work",
+  description: "Eight web, systems and Android projects by Aaron Obsanga, with interfaces, architecture and source.",
+  alternates: { canonical: "/work" },
+};
+
+export default function WorkPage() {
+  return (
+      <WorkIndex
+        projects={projects}
+        intro={
+          <div>
+            <h1 className="display text-[clamp(2.125rem,1.6rem+2vw,2.75rem)] lg:text-[clamp(1.75rem,0.9rem+1.35vw,2.5rem)]">
+              Eight products, built end to end.
+            </h1>
+            <p className="text-soft mt-4 max-w-[52ch] lg:mt-3">
+              Open a project to see its interface, how it is put together, and its source.
+            </p>
+          </div>
+        }
+        footer={
+          <p className="text-dim max-w-[60ch] text-[0.9375rem]">
+            Also built:{" "}
+            {alsoBuilt.map((item, index) => (
+              <span key={item.name}>
+                <a href={item.href} title={item.note} className="text-soft hover:text-paper underline underline-offset-4">
+                  {item.name}
+                </a>
+                {index < alsoBuilt.length - 1 ? ", " : "."}
+              </span>
+            ))}
+          </p>
+        }
+      />
+  );
+}

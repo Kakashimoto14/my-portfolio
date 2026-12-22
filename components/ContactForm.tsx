@@ -1,8 +1,9 @@
 "use client";
 
+import { useSearchParams } from "next/navigation";
 import { useRef, useState } from "react";
 import { site } from "@/data/site";
-import { buildMailto, type ContactResponse, type FieldErrors, LIMITS, validateContact } from "@/lib/contact";
+import { buildMailto, type ContactResponse, type FieldErrors, inquiryKinds, isInquiryKind, LIMITS, validateContact } from "@/lib/contact";
 
 type Status =
   | { state: "idle" | "sending" | "sent" }
@@ -17,13 +18,15 @@ const failureText: Record<string, string> = {
 };
 
 export function ContactForm() {
+  const requested = useSearchParams().get("for");
+  const initialKind = isInquiryKind(requested) ? requested : "project";
   const formRef = useRef<HTMLFormElement>(null);
   const [errors, setErrors] = useState<FieldErrors>({});
   const [status, setStatus] = useState<Status>({ state: "idle" });
 
   function showErrors(fields: FieldErrors) {
     setErrors(fields);
-    const first = (["name", "email", "message"] as const).find((key) => fields[key]);
+    const first = (["kind", "name", "email", "message"] as const).find((key) => fields[key]);
     if (first) formRef.current?.querySelector<HTMLElement>(`[name="${first}"]`)?.focus();
   }
 
@@ -82,6 +85,27 @@ export function ContactForm() {
 
   return (
     <form ref={formRef} onSubmit={onSubmit} noValidate className="grid gap-5">
+      <fieldset>
+        <legend className="mb-1.5 font-medium">What is this about?</legend>
+        <div className="flex flex-wrap gap-2">
+          {inquiryKinds.map((kind) => (
+            <label
+              key={kind.value}
+              className="border-edge text-soft hover:text-paper has-checked:border-accent has-checked:bg-raised has-checked:text-paper has-focus-visible:outline-accent inline-flex min-h-11 cursor-pointer items-center gap-2.5 rounded-lg border px-4 transition-colors has-focus-visible:outline-2 has-focus-visible:outline-offset-3"
+            >
+              <input
+                type="radio"
+                name="kind"
+                value={kind.value}
+                defaultChecked={kind.value === initialKind}
+                className="accent-accent size-4 outline-none"
+              />
+              {kind.label}
+            </label>
+          ))}
+        </div>
+        {errorFor("kind")}
+      </fieldset>
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
           <label htmlFor="name" className="mb-1.5 block font-medium">
@@ -109,7 +133,7 @@ export function ContactForm() {
       </div>
       <div>
         <label htmlFor="message" className="mb-1.5 block font-medium">
-          Message
+          What do you need, and by when?
         </label>
         <textarea
           id="message"

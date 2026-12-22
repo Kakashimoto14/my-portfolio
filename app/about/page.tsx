@@ -14,11 +14,12 @@ const facts = [
   { term: "Studying", detail: "BS Information Technology, third year, Colegio de Montalban" },
   { term: "Certified", detail: "TESDA Computer Systems Servicing NC II" },
   { term: "Based in", detail: site.location },
+  { term: "Open to", detail: "Freelance projects and internships" },
 ];
 
 export default function AboutPage() {
   return (
-    <div className="fit:min-h-0 grid flex-1 gap-10 lg:grid-cols-[5fr_8fr] lg:gap-14">
+    <div data-fit className="fit:min-h-0 grid flex-1 gap-10 lg:grid-cols-[5fr_8fr] lg:gap-14">
       <div className="fit:min-h-0 fit:overflow-y-auto fit:justify-center-safe flex flex-col gap-6">
         <h1 className="display text-[clamp(2.125rem,1.6rem+1.8vw,2.75rem)]">
           I like the parts where the rules are messy.
@@ -95,8 +96,7 @@ export default function AboutPage() {
                             <>
                               <span
                                 aria-hidden="true"
-                                className="inline-block size-3 rounded-[3px] align-middle"
-                                style={{ background: project.accent }}
+                                className="bg-accent inline-block size-3 rounded-[3px] align-middle"
                               />
                               <span className="sr-only">Yes</span>
                             </>

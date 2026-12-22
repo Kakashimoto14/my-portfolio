@@ -5,9 +5,10 @@ export const site = {
   alias: "Kakashimoto",
   title: "Aaron Obsanga, web, systems and app developer",
   description:
-    "Portfolio of Aaron Obsanga (Kakashimoto), a web, systems and app developer in Rizal, Philippines. Payroll, scheduling, reservation and offline Android apps.",
+    "Freelance web, systems and app developer in Rizal, Philippines. Booking, payroll, point of sale and scheduling software for web and Android. Open to projects and internships.",
   location: "Rizal, Philippines",
   email: "obsangayuleen@gmail.com",
+  phone: { display: "0967 854 8292", href: "tel:+639678548292" },
   github: "https://github.com/Kakashimoto14",
   facebook: "https://www.facebook.com/aarnobs/",
   /** Set to "/resume.pdf" once the file is in public/. The link stays hidden until then. */
@@ -17,7 +18,8 @@ export const site = {
 } as const;
 
 export const tabs = [
-  { label: "Work", href: "/" },
+  { label: "Home", href: "/" },
+  { label: "Work", href: "/work" },
   { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
 ] as const;

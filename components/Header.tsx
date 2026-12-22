@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { site, tabs } from "@/data/site";
 
 function isCurrent(pathname: string, href: string): boolean {
-  return href === "/" ? pathname === "/" || pathname.startsWith("/work") : pathname.startsWith(href);
+  return href === "/" ? pathname === "/" : pathname.startsWith(href);
 }
 
 export function Header() {
@@ -32,7 +32,7 @@ export function Header() {
                   <Link
                     href={tab.href}
                     aria-current={current ? (pathname === tab.href ? "page" : "true") : undefined}
-                    className={`flex min-h-11 items-center justify-center rounded-lg px-4 font-medium transition-colors ${
+                    className={`flex min-h-11 items-center justify-center rounded-lg px-2 font-medium transition-colors sm:px-4 ${
                       current ? "bg-raised text-paper" : "text-soft hover:text-paper"
                     }`}
                   >
@@ -44,12 +44,9 @@ export function Header() {
           </ul>
         </nav>
 
-        <a
-          href={site.github}
-          className="text-soft hover:text-paper inline-flex min-h-11 items-center underline decoration-[var(--color-edge)] underline-offset-4 transition-colors"
-        >
-          GitHub
-        </a>
+        <Link href="/contact?for=project" className="button button-solid">
+          Start a project
+        </Link>
       </div>
     </header>
   );

@@ -73,8 +73,8 @@ export default async function ProjectPage({ params }: Props) {
 
   return (
     <article
+      data-fit
       className="fit:min-h-0 fit:grid-rows-[auto_minmax(0,1fr)_auto] grid flex-1 content-start gap-x-10 gap-y-7 lg:grid-cols-[9fr_minmax(24rem,6fr)] lg:gap-y-5"
-      style={{ "--accent": project.accent } as React.CSSProperties}
     >
       <div className="flex flex-col gap-5 lg:col-start-2 lg:row-start-1">
         <div>

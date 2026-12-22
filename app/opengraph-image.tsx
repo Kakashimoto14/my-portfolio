@@ -1,5 +1,4 @@
 import { ImageResponse } from "next/og";
-import { projects } from "@/data/projects";
 import { site } from "@/data/site";
 
 export const alt = site.title;
@@ -16,20 +15,16 @@ export default function OpenGraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "#08090a",
-          color: "#f3f3f1",
+          background: "#0a0810",
+          color: "#f4f2f8",
           padding: 72,
         }}
       >
-        <div style={{ fontSize: 34, color: "#b4b6ba" }}>{site.name}</div>
-        <div style={{ fontSize: 78, lineHeight: 1.08, letterSpacing: -2.5, maxWidth: 960 }}>
-          Software built end to end, from database to phone screen.
+        <div style={{ fontSize: 34, color: "#bbb5c9" }}>{site.name}</div>
+        <div style={{ fontSize: 96, lineHeight: 1.08, letterSpacing: -2.5, maxWidth: 960 }}>
+          I build the system your business runs on.
         </div>
-        <div style={{ display: "flex", gap: 10 }}>
-          {projects.map((project) => (
-            <div key={project.slug} style={{ width: 123, height: 10, borderRadius: 5, background: project.accent }} />
-          ))}
-        </div>
+        <div style={{ width: "100%", height: 10, borderRadius: 5, background: "#a980ff" }} />
       </div>
     ),
     size,

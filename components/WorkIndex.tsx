@@ -15,7 +15,7 @@ export function WorkIndex({ projects, intro, footer }: { projects: Project[]; in
   if (!active) return null;
 
   return (
-    <div className="fit:min-h-0 grid flex-1 gap-8 lg:grid-cols-[minmax(22rem,5fr)_9fr] lg:gap-10">
+    <div data-fit className="fit:min-h-0 grid flex-1 gap-8 lg:grid-cols-[minmax(22rem,5fr)_9fr] lg:gap-10">
       <div className="fit:min-h-0 fit:overflow-y-auto flex flex-col gap-7 lg:gap-5">
         {intro}
 
@@ -24,7 +24,7 @@ export function WorkIndex({ projects, intro, footer }: { projects: Project[]; in
             {projects.map((project, index) => {
               const selected = project.slug === active.slug;
               return (
-                <li key={project.slug} style={{ "--accent": project.accent } as React.CSSProperties}>
+                <li key={project.slug}>
                   <Link
                     href={`/work/${project.slug}`}
                     onPointerEnter={(event) => event.pointerType === "mouse" && setActiveSlug(project.slug)}
@@ -52,7 +52,6 @@ export function WorkIndex({ projects, intro, footer }: { projects: Project[]; in
       <section
         aria-label={`${active.name} preview`}
         className="fit:min-h-0 hidden flex-col gap-4 lg:flex"
-        style={{ "--accent": active.accent } as React.CSSProperties}
       >
         <Stage project={active} eager className="fit:min-h-0 fit:aspect-auto fit:flex-1 aspect-[16/11]" />
         <div className="flex items-center justify-between gap-8">

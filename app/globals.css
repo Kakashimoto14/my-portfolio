@@ -1,26 +1,28 @@
 @import "tailwindcss";
 
-/* Single-screen layout: only when there is room for it. Otherwise the page scrolls. */
-@custom-variant fit (@media (min-width: 64rem) and (min-height: 43rem));
-@custom-variant hover-fine (@media (hover: hover) and (pointer: fine));
+/* Single-screen layout, for pages that mark their root with data-fit and only when there is room. */
+@custom-variant fit {
+  @media (min-width: 64rem) and (min-height: 43rem) {
+    :root:has([data-fit]) & {
+      @slot;
+    }
+  }
+}
 
 @theme {
-  --color-ink: #08090a;
-  --color-panel: #101113;
-  --color-raised: #18191c;
-  --color-line: #2a2c30;
-  --color-edge: #6c7078;
-  --color-paper: #f3f3f1;
-  --color-soft: #b4b6ba;
-  --color-dim: #8e9197;
+  --color-ink: #0a0810;
+  --color-panel: #120f1b;
+  --color-raised: #1c1729;
+  --color-line: #2c2640;
+  --color-edge: #746b8c;
+  --color-paper: #f4f2f8;
+  --color-soft: #bbb5c9;
+  --color-dim: #968fa8;
+  --color-accent: #a980ff;
+  --color-plum: #3a1c86;
   --color-danger: #ff8f8f;
   --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
   --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-
-/* Inline, so it follows the nearest --accent and not the root value. */
-@theme inline {
-  --color-accent: var(--accent);
 }
 
 @utility glass {
@@ -30,8 +32,6 @@
 
 @layer base {
   :root {
-    /* The interface is monochrome. Color comes from whichever project is on screen. */
-    --accent: #f3f3f1;
     color-scheme: dark;
   }
 
@@ -58,7 +58,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--accent);
+    outline: 2px solid var(--color-accent);
     outline-offset: 3px;
     border-radius: 4px;
   }
@@ -103,14 +103,14 @@
   }
 
   .button-solid {
-    border-color: var(--accent);
-    background: var(--accent);
+    border-color: var(--color-accent);
+    background: var(--color-accent);
     color: var(--color-ink);
   }
 
   .button-solid:hover {
-    border-color: var(--accent);
-    background: color-mix(in srgb, var(--accent) 86%, white);
+    border-color: var(--color-accent);
+    background: color-mix(in srgb, var(--color-accent) 86%, white);
   }
 
   .button:disabled {
@@ -141,9 +141,9 @@
     container-type: size;
     position: relative;
     overflow: hidden;
-    border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--color-line));
+    border: 1px solid var(--color-line);
     border-radius: 0.875rem;
-    background: color-mix(in srgb, var(--accent) 13%, var(--color-ink));
+    background: #1b1333;
   }
 
   .stage-scene {
@@ -206,6 +206,44 @@
 
   .scene-phones[data-count="3"] .device-phone:not(:nth-child(2)) {
     --h: min(74cqh, 54cqw);
+  }
+
+  /* Home page: several products standing on the bottom edge of the panel. */
+  .lineup {
+    container-type: inline-size;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 2.5cqw;
+    overflow: hidden;
+    border-radius: 0.875rem;
+    background: var(--color-plum);
+    padding-top: clamp(1.75rem, 5cqw, 4rem);
+  }
+
+  .lineup .device {
+    aspect-ratio: auto;
+    height: auto;
+    border-bottom: 0;
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+  }
+
+  .lineup .device-phone {
+    --w: clamp(6.5rem, 17cqw, 15rem);
+    width: var(--w);
+    height: calc(var(--w) * 1.62);
+    border-radius: calc(var(--w) * 0.11) calc(var(--w) * 0.11) 0 0;
+    padding: calc(var(--w) * 0.02) calc(var(--w) * 0.02) 0;
+  }
+
+  .lineup .device-phone img {
+    border-radius: calc(var(--w) * 0.09) calc(var(--w) * 0.09) 0 0;
+  }
+
+  .lineup .device-desktop {
+    width: 52cqw;
+    height: 32cqw;
   }
 
   /* A desktop screen with its phone version in front. */

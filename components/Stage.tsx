@@ -5,10 +5,18 @@ function sizesFor(screen: Screen): string {
   return screen.device === "phone" ? "(min-width: 64rem) 24rem, 50vw" : "(min-width: 64rem) 60rem, 100vw";
 }
 
-export function Device({ screen, eager = false }: { screen: Screen; eager?: boolean }) {
+export function Device({
+  screen,
+  eager = false,
+  className = "",
+}: {
+  screen: Screen;
+  eager?: boolean;
+  className?: string;
+}) {
   return (
     <div
-      className={`device device-${screen.device}`}
+      className={`device device-${screen.device} ${className}`}
       // Desktop captures vary slightly in shape, so the frame follows the image.
       style={screen.device === "desktop" ? { aspectRatio: `${screen.width} / ${screen.height}` } : undefined}
     >
@@ -39,7 +47,7 @@ export function Stage({
   const scene = phones === screens.length ? "scene-phones" : phones > 0 ? "scene-mixed" : "";
 
   return (
-    <div className={`stage ${className}`} style={{ "--accent": project.accent } as React.CSSProperties}>
+    <div className={`stage ${className}`}>
       <div key={project.slug} className={`stage-scene enter ${scene}`} data-count={screens.length}>
         {screens.map((screen) => (
           <Device key={screen.src} screen={screen} eager={eager} />

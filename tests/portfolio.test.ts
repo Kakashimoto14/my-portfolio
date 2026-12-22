@@ -1,6 +1,7 @@
 import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { getNeighbors, projects } from "../data/projects";
+import { featured, services } from "../data/home";
+import { getNeighbors, getProject, projects } from "../data/projects";
 import { buildMailto, validateContact } from "../lib/contact";
 import { createRateLimiter } from "../lib/rate-limit";
 import { projectsUsing, stackGroups } from "../lib/stack";
@@ -15,6 +16,10 @@ describe("project data", () => {
     }
   });
 
+  it("only points the home page at projects that exist", () => {
+    for (const slug of [...featured, ...services.flatMap((s) => [...s.proof])]) expect(getProject(slug), slug).toBeDefined();
+  });
+
   it("wraps previous and next at both ends", () => {
     expect(getNeighbors(projects[0]!.slug).previous).toBe(projects.at(-1));
     expect(getNeighbors(projects.at(-1)!.slug).next).toBe(projects[0]);
@@ -26,7 +31,7 @@ describe("project data", () => {
 });
 
 describe("contact validation", () => {
-  const valid = { name: " Ana ", email: "ana@example.com", message: "Hello there, Aaron." };
+  const valid = { name: " Ana ", email: "ana@example.com", kind: "project", message: "Hello there, Aaron." };
 
   it("trims and accepts a valid message", () => {
     expect(validateContact(valid)).toEqual({ success: true, data: { ...valid, name: "Ana" } });
@@ -34,7 +39,7 @@ describe("contact validation", () => {
 
   it("reports each bad field", () => {
     const result = validateContact({ name: "", email: "nope", message: "short" });
-    expect(result.success === false && Object.keys(result.fields).sort()).toEqual(["email", "message", "name"]);
+    expect(result.success === false && Object.keys(result.fields).sort()).toEqual(["email", "kind", "message", "name"]);
   });
 
   it("rejects line breaks in the name and non-object input", () => {
@@ -43,7 +48,9 @@ describe("contact validation", () => {
   });
 
   it("encodes the email fallback", () => {
-    expect(buildMailto("a@b.co", { name: "Ana", message: "Hi & bye" })).toContain("body=Hi%20%26%20bye");
+    expect(buildMailto("a@b.co", { name: "Ana", kind: "internship", message: "Hi & bye" })).toBe(
+      "mailto:a@b.co?subject=Internship%3A%20Ana&body=Hi%20%26%20bye",
+    );
   });
 });
 

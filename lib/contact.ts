@@ -2,6 +2,18 @@ import { z } from "zod";
 
 export const LIMITS = { name: 80, email: 254, message: 4000 } as const;
 
+export const inquiryKinds = [
+  { value: "project", label: "Freelance project" },
+  { value: "internship", label: "Internship" },
+  { value: "other", label: "Something else" },
+] as const;
+
+export type InquiryKind = (typeof inquiryKinds)[number]["value"];
+
+export function isInquiryKind(value: unknown): value is InquiryKind {
+  return inquiryKinds.some((kind) => kind.value === value);
+}
+
 /** Shared by the form and the API, so both apply the same rules. */
 export const contactSchema = z.object({
   name: z
@@ -16,6 +28,7 @@ export const contactSchema = z.object({
     .trim()
     .max(LIMITS.email, "That email address is too long.")
     .pipe(z.email("Enter an email address like name@example.com.")),
+  kind: z.enum(["project", "internship", "other"], { error: "Choose what this is about." }),
   message: z
     .string()
     .trim()
@@ -40,12 +53,17 @@ export function validateContact(
   const fields: FieldErrors = {};
   for (const issue of result.error.issues) {
     const key = issue.path[0];
-    if ((key === "name" || key === "email" || key === "message") && !fields[key]) fields[key] = issue.message;
+    if ((key === "name" || key === "email" || key === "kind" || key === "message") && !fields[key]) fields[key] = issue.message;
   }
   return { success: false, fields };
 }
 
-export function buildMailto(to: string, input: { name: string; message: string }): string {
-  const subject = input.name.trim() ? `Portfolio message from ${input.name.trim()}` : "Portfolio message";
+export function subjectFor(input: Pick<ContactInput, "name" | "kind">): string {
+  const label = inquiryKinds.find((kind) => kind.value === input.kind)?.label ?? "Message";
+  return `${label}: ${input.name}`;
+}
+
+export function buildMailto(to: string, input: Pick<ContactInput, "name" | "kind" | "message">): string {
+  const subject = subjectFor(input);
   return `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(input.message.trim())}`;
 }
