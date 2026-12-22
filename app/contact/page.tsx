@@ -11,7 +11,6 @@ export const metadata: Metadata = {
 
 const links = [
   { label: "Email", text: site.email, href: `mailto:${site.email}` },
-  { label: "Phone", text: site.phone.display, href: site.phone.href },
   { label: "GitHub", text: "Kakashimoto14", href: site.github },
   { label: "Facebook", text: "aarnobs", href: site.facebook },
   ...(site.linkedin ? [{ label: "LinkedIn", text: site.name, href: site.linkedin }] : []),

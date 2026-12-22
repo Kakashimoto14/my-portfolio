@@ -197,7 +197,6 @@ export default function HomePage() {
         <span className="text-paper mr-auto inline-flex min-h-11 items-center">{site.fullName}</span>
         {[
           { label: site.email, href: `mailto:${site.email}` },
-          { label: site.phone.display, href: site.phone.href },
           { label: "GitHub", href: site.github },
           { label: "Facebook", href: site.facebook },
         ].map((link) => (
