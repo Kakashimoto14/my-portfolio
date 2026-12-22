@@ -13,3 +13,4 @@ pnpm-debug.log*
 
 portfolio-*-check.png
 .repo-audit/
+*.tsbuildinfo
