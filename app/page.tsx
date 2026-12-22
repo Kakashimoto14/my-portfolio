@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { Device, Stage } from "@/components/Stage";
 import { featured, services, steps } from "@/data/home";
-import { getProject } from "@/data/projects";
+import { getProject, projects } from "@/data/projects";
 import { site } from "@/data/site";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
@@ -27,6 +28,13 @@ const lineup = [
   { slug: "ironpulse", screen: 1, className: "" },
 ];
 
+/** Screens that the featured previews above don't already show. */
+const moreScreens = projects.flatMap((project) =>
+  project.screens
+    .filter((_, index) => !(featured.some((slug) => slug === project.slug) && project.cover.includes(index)))
+    .map((screen) => ({ project, screen })),
+);
+
 export default function HomePage() {
   return (
     <div className="flex flex-col gap-24 lg:gap-36">
@@ -35,7 +43,7 @@ export default function HomePage() {
       <section aria-labelledby="intro" className="flex flex-col gap-10 pt-4 lg:gap-12 lg:pt-8">
         <div className="grid items-end gap-x-14 gap-y-6 lg:grid-cols-[8fr_5fr]">
           <h1 id="intro" className="display text-[clamp(2.5rem,1.3rem+5.2vw,5.25rem)]">
-            I build the system your business runs on.
+            I build the system <span className="text-accent">your business runs on.</span>
           </h1>
           <div>
             <p className="text-soft max-w-[50ch] text-lg">
@@ -50,6 +58,7 @@ export default function HomePage() {
                 See the work
               </a>
             </div>
+            <p className="text-soft mt-4">Available for freelance projects and internships.</p>
           </div>
         </div>
         <div className="lineup enter">
@@ -84,6 +93,32 @@ export default function HomePage() {
                 </Link>
               </li>
             ))}
+        </ul>
+      </section>
+
+      <section aria-labelledby="screens-title" className="-mt-6 lg:-mt-14">
+        <h2 id="screens-title" className={heading}>
+          More from inside <span className="text-accent">the apps</span>
+        </h2>
+        {/* Scrolls sideways on its own, and never takes over the page's vertical scroll. */}
+        <ul className="border-line bg-panel mt-8 flex snap-x scroll-px-5 gap-5 overflow-x-auto rounded-[0.875rem] border p-5">
+          {moreScreens.map(({ project, screen }) => (
+            <li key={screen.src} className="shrink-0 snap-start">
+              <Link href={`/work/${project.slug}`} className="group block">
+                <Image
+                  src={screen.src}
+                  alt={screen.alt}
+                  width={screen.width}
+                  height={screen.height}
+                  sizes="(min-width: 64rem) 40rem, 28rem"
+                  className="border-line group-hover:border-accent h-64 w-auto rounded-lg border transition-colors sm:h-80 lg:h-96"
+                />
+                <span className="mt-3 block">
+                  <span className="font-semibold">{project.name}</span> <span className="text-soft">{screen.label}</span>
+                </span>
+              </Link>
+            </li>
+          ))}
         </ul>
       </section>
 
@@ -133,7 +168,7 @@ export default function HomePage() {
 
       <section aria-labelledby="start-title" className="bg-plum rounded-[0.875rem] px-6 py-12 sm:px-10 lg:px-16 lg:py-20">
         <h2 id="start-title" className="display max-w-[16ch] text-[clamp(2.25rem,1.4rem+3.6vw,4.25rem)]">
-          What do you need built?
+          What do you <span className="text-[#c9b0ff]">need built?</span>
         </h2>
         <div className="mt-10 grid gap-10 md:grid-cols-2 lg:gap-16">
           <div>
