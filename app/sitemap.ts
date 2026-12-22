@@ -1,12 +1,8 @@
 import type { MetadataRoute } from "next";
+import { projects } from "@/data/projects";
+import { site } from "@/data/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [
-    {
-      url: "https://aaron-obsanga.vercel.app",
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 1,
-    },
-  ];
+  const paths = ["", "/about", "/contact", ...projects.map(({ slug }) => `/work/${slug}`)];
+  return paths.map((path) => ({ url: `${site.url}${path}` }));
 }
