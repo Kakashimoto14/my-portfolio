@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { ContactForm } from "@/components/ContactForm";
+import { LightWord } from "@/components/motion/LightWord";
+import { MotionToggle } from "@/components/motion/MotionToggle";
 import { site } from "@/data/site";
 
 export const metadata: Metadata = {
@@ -19,9 +21,10 @@ const links = [
 
 export default function ContactPage() {
   return (
-    <div className="grid flex-1 content-center gap-10 lg:grid-cols-[5fr_7fr] lg:gap-16">
+    <div className="contact grid flex-1 content-start gap-10 lg:grid-cols-[5fr_7fr] lg:gap-16">
+      <LightWord word="HELLO" />
       <div className="flex flex-col gap-6">
-        <h1 className="display text-[clamp(2.125rem,1.6rem+1.8vw,2.75rem)]">Tell me what you need.</h1>
+        <h1 className="display text-[clamp(2.5rem,1.6rem+3vw,4.25rem)]">Tell me what you need.</h1>
         <p className="text-soft max-w-[52ch]">
           I&rsquo;m open to freelance projects and internships. A few lines about the problem and your deadline is
           enough to start, and I&rsquo;ll reply by email.
@@ -41,6 +44,7 @@ export default function ContactPage() {
             </div>
           ))}
         </dl>
+        <MotionToggle className="self-start" />
       </div>
       {/* The form reads ?for= from the address, which is only known in the browser. */}
       <Suspense fallback={<div className="min-h-[32rem]" />}>

@@ -1,9 +1,11 @@
 import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { featured, services } from "../data/home";
+import { archiveOrder, heroApps, services } from "../data/home";
 import { getNeighbors, getProject, projects } from "../data/projects";
 import { buildMailto, validateContact } from "../lib/contact";
+import { calculatePay } from "../lib/pay";
 import { createRateLimiter } from "../lib/rate-limit";
+import { classes, clashingIds, solve } from "../lib/solver";
 import { projectsUsing, stackGroups } from "../lib/stack";
 
 describe("project data", () => {
@@ -17,7 +19,10 @@ describe("project data", () => {
   });
 
   it("only points the home page at projects that exist", () => {
-    for (const slug of [...featured, ...services.flatMap((s) => [...s.proof])]) expect(getProject(slug), slug).toBeDefined();
+    for (const slug of services.flatMap((s) => [...s.proof])) expect(getProject(slug), slug).toBeDefined();
+    for (const { slug, screen } of heroApps) expect(getProject(slug)?.screens[screen]?.device, slug).toBe("phone");
+    for (const { screen } of services) expect(getProject(screen.slug)?.screens[screen.index]).toBeDefined();
+    expect([...archiveOrder].sort()).toEqual(projects.map((p) => p.slug).sort());
   });
 
   it("wraps previous and next at both ends", () => {
@@ -62,5 +67,35 @@ describe("rate limiter", () => {
     expect(check("a", 200)).toEqual({ allowed: false, retryAfterSeconds: 1 });
     expect(check("b", 200).allowed).toBe(true);
     expect(check("a", 1001).allowed).toBe(true);
+  });
+});
+
+/** Expected values come from SuweldoPulse's own engine tests. */
+describe("pay demo", () => {
+  const shift = (startHour: number, hours: number, rate: number, multiplier = 1, nextDayMultiplier = multiplier) =>
+    calculatePay({ start: startHour * 60, length: hours * 60, rate, multiplier, nextDayMultiplier });
+
+  it("adds night differential across midnight", () => {
+    expect(shift(22, 6, 73.75)).toMatchObject({ night: 44.25, total: 486.75, nightMinutes: 360 });
+  });
+
+  it("changes the holiday rate at midnight", () => {
+    expect(shift(22, 6, 100, 1.3, 2)).toMatchObject({ night: 106, total: 1166 });
+  });
+
+  it("uses different overtime rates on regular days and holidays", () => {
+    expect(shift(8, 10, 100).total).toBe(1050);
+    expect(shift(8, 10, 100, 2).total).toBe(2120);
+  });
+});
+
+describe("timetable demo", () => {
+  it("always finds a timetable without clashes", () => {
+    for (let run = 0; run < 200; run++) {
+      const result = solve();
+      expect(result).not.toBeNull();
+      expect(Object.keys(result!.timetable)).toHaveLength(classes.length);
+      expect(clashingIds(result!.timetable).size).toBe(0);
+    }
   });
 });

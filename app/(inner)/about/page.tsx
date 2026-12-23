@@ -21,7 +21,7 @@ export default function AboutPage() {
   return (
     <div data-fit className="fit:min-h-0 grid flex-1 gap-10 lg:grid-cols-[5fr_8fr] lg:gap-14">
       <div className="fit:min-h-0 fit:overflow-y-auto fit:justify-center-safe flex flex-col gap-6">
-        <h1 className="display text-[clamp(2.125rem,1.6rem+1.8vw,2.75rem)]">
+        <h1 className="display text-[clamp(2.25rem,0.5rem+2.4vw,3.5rem)]">
           I like the parts where the rules are messy.
         </h1>
         <div className="text-soft grid max-w-[58ch] gap-4">

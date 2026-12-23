@@ -79,7 +79,7 @@ export default async function ProjectPage({ params }: Props) {
       <div className="flex flex-col gap-5 lg:col-start-2 lg:row-start-1">
         <div>
           <p className="text-accent">{project.kind}</p>
-          <h1 className="display mt-1 text-[clamp(2.125rem,1.6rem+1.8vw,2.75rem)]">{project.name}</h1>
+          <h1 className="display mt-1 text-[clamp(2.5rem,1.6rem+2.4vw,3.75rem)]">{project.name}</h1>
           <p className="text-dim mt-2">{project.status}</p>
         </div>
 
@@ -101,7 +101,7 @@ export default async function ProjectPage({ params }: Props) {
       </div>
 
       <div className="fit:min-h-0 fit:grid min-w-0 lg:col-start-1 lg:row-span-2 lg:row-start-1">
-        <Gallery screens={project.screens} />
+        <Gallery name={project.name} screens={project.screens} />
       </div>
 
       <div className="fit:min-h-0 fit:flex fit:flex-col min-w-0 lg:col-start-2 lg:row-start-2">

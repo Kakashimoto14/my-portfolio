@@ -2,9 +2,9 @@
 
 import { useState } from "react";
 import type { Screen } from "@/data/projects";
-import { Device } from "./Stage";
+import { Device, Ghost } from "./Stage";
 
-export function Gallery({ screens }: { screens: Screen[] }) {
+export function Gallery({ name, screens }: { name: string; screens: Screen[] }) {
   const [index, setIndex] = useState(0);
   const screen = screens[index];
   if (!screen) return null;
@@ -19,6 +19,7 @@ export function Gallery({ screens }: { screens: Screen[] }) {
           screen.device === "phone" ? "aspect-[4/5] sm:aspect-[4/3]" : "aspect-[4/3]"
         }`}
       >
+        <Ghost name={name} />
         <div key={screen.src} className="stage-scene enter">
           <Device screen={screen} eager />
         </div>

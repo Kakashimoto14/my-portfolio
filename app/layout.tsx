@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Archivo } from "next/font/google";
 import { Header } from "@/components/Header";
+import { motionScript } from "@/components/motion/useMotion";
 import { site } from "@/data/site";
 import "./globals.css";
 
@@ -28,14 +29,17 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0a0810",
+  themeColor: "#09070f",
   colorScheme: "dark",
   viewportFit: "cover",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={archivo.variable}>
+    <html lang="en" className={archivo.variable} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: motionScript }} />
+      </head>
       <body className="fit:h-dvh fit:overflow-hidden flex min-h-dvh flex-col">
         <a
           href="#main"
@@ -47,7 +51,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <main
           id="main"
           tabIndex={-1}
-          className="fit:min-h-0 fit:pb-6 mx-auto flex w-full max-w-[96rem] flex-1 flex-col px-4 pt-6 pb-[calc(6.5rem+env(safe-area-inset-bottom))] outline-none sm:px-6 md:pb-10 lg:px-8 lg:pt-5"
+          className="fit:min-h-0 flex flex-1 flex-col overflow-x-clip pb-[calc(4.5rem+env(safe-area-inset-bottom))] outline-none md:pb-0"
         >
           {children}
         </main>
