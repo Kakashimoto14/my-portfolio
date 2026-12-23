@@ -100,7 +100,7 @@ export function Hero({ apps }: { apps: HeroApp[] }) {
       </div>
 
       <div className="hero-copy">
-        <h1 id="hero-title" className="display text-[clamp(2.25rem,1.35rem+2.25vw,4rem)] lg:text-[clamp(2rem,3.3vw,3.2rem)]">
+        <h1 id="hero-title" className="display text-[clamp(2.25rem,1.35rem+2.25vw,4rem)] min-[60rem]:text-[clamp(1.875rem,3.3vw,3.2rem)]">
           <span className="block">messy problem in.</span> <span className="lit block">working system out.</span>
         </h1>
         <p className="text-soft mt-5 max-w-[44ch] text-lg">

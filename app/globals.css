@@ -181,6 +181,12 @@
     font-size: 1.125rem;
   }
 
+  @media (min-width: 60rem) and (max-width: 64rem) {
+    .hero-copy .button-lg {
+      padding-inline: 1.2rem;
+    }
+  }
+
   .button-solid {
     border-color: transparent;
     background: linear-gradient(100deg, #ff6a1a 0%, #ff8126 40%, #ffb04f 75%, #ffe0a3 100%) 0% 50% / 190% 100%;
@@ -311,7 +317,8 @@
     isolation: isolate;
     overflow: hidden;
     background:
-      radial-gradient(45% 60% at 74% 34%, #ff6a1a, transparent 70%),
+      radial-gradient(16% 62% at 95% 30%, #ffb04f, #ff6a1a 55%, transparent 100%),
+      radial-gradient(12% 40% at 3% 46%, #ff6a1a, transparent 100%),
       radial-gradient(70% 90% at 30% 60%, #39414b, transparent 75%),
       #8f9aa6;
   }
@@ -465,9 +472,10 @@
     padding-top: 1.5rem;
   }
 
-  @media (min-width: 64rem) {
+  @media (min-width: 60rem) {
     .hero {
-      min-height: max(41rem, calc(100svh - 3.5rem));
+      /* The width limit stops tall windows, such as desktop mode on a phone, from opening a gap. */
+      min-height: max(41rem, min(100svh - 3.5rem, 62vw));
       grid-template-columns: 1fr auto 1fr;
       align-items: end;
       column-gap: clamp(1.5rem, 3vw, 4rem);
