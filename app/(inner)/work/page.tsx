@@ -14,8 +14,8 @@ export default function WorkPage() {
         projects={projects}
         intro={
           <div>
-            <h1 className="display text-[clamp(2.125rem,1.6rem+2vw,2.75rem)] lg:text-[clamp(1.75rem,0.9rem+1.35vw,2.5rem)]">
-              Eight products, built end to end.
+            <h1 className="display text-[clamp(2.125rem,1.6rem+2vw,2.75rem)] lg:text-[clamp(2.25rem,1.1rem+2vw,3.25rem)]">
+              eight products, <span className="lit">built end to end.</span>
             </h1>
             <p className="text-soft mt-4 max-w-[52ch] lg:mt-3">
               Open a project to see its interface, how it is put together, and its source.

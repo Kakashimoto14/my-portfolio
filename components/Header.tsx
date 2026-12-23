@@ -13,10 +13,10 @@ export function Header() {
 
   return (
     <header className="border-line md:glass border-b md:sticky md:top-0 md:z-20">
-      <div className="mx-auto flex h-14 max-w-[96rem] items-center justify-between gap-6 px-4 sm:px-6 lg:px-8">
-        <Link href="/" className="inline-flex min-h-11 items-center gap-2 font-semibold">
+      <div className="page flex h-14 items-center justify-between gap-6">
+        <Link href="/" className="inline-flex min-h-11 items-center gap-2 text-lg font-extrabold tracking-[-0.01em] uppercase [font-stretch:78%]">
           {site.name}
-          <span className="text-dim hidden font-normal lg:inline">{site.alias}</span>
+          <span className="text-dim hidden font-medium lg:inline">{site.alias}</span>
         </Link>
 
         {/* One navigation: a bar at the bottom on phones, inline from tablet up. */}

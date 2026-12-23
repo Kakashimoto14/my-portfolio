@@ -32,6 +32,15 @@ export function Device({
   );
 }
 
+/** The project name as giant type behind its screens. The font size follows the length of the name. */
+export function Ghost({ name }: { name: string }) {
+  return (
+    <span aria-hidden="true" className="ghost" style={{ "--length": Math.max(name.length, 5) } as React.CSSProperties}>
+      {name}
+    </span>
+  );
+}
+
 /** The composed preview of a project: phones together, or a desktop with its phone version. */
 export function Stage({
   project,
@@ -44,10 +53,11 @@ export function Stage({
 }) {
   const screens = project.cover.flatMap((index) => project.screens[index] ?? []);
   const phones = screens.filter((screen) => screen.device === "phone").length;
-  const scene = phones === screens.length ? "scene-phones" : phones > 0 ? "scene-mixed" : "";
+  const scene = phones === screens.length ? "scene-phones" : phones > 0 ? "scene-mixed" : "scene-single";
 
   return (
-    <div className={`stage ${className}`}>
+    <div className={`stage stage-cover ${className}`}>
+      <Ghost key={`${project.slug}-ghost`} name={project.name} />
       <div key={project.slug} className={`stage-scene enter ${scene}`} data-count={screens.length}>
         {screens.map((screen) => (
           <Device key={screen.src} screen={screen} eager={eager} />

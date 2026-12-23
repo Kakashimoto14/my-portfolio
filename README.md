@@ -21,7 +21,7 @@ The build downloads the Archivo font from Google Fonts once and serves it from y
 | --- | --- |
 | Projects, screenshots, links | `data/projects.ts` and `public/projects/` |
 | Name, email, social links, resume | `data/site.ts` |
-| Home page services, steps and featured projects | `data/home.ts` |
+| Hero phones, folder order, services and steps on the home page | `data/home.ts` |
 | Rows in the tools table | `lib/stack.ts` (the marks come from each project's `stack`) |
 
 `resume` and `linkedin` in `data/site.ts` are `null`, and their links stay hidden until you set them.
@@ -40,4 +40,8 @@ Requests are validated on the server, limited to 5 per IP address every 10 minut
 
 ## Layout
 
-The home page scrolls, from introduction to work, services, process and contact. The Work, project and About pages mark their root with `data-fit`: from 1024 × 688 up each is a single screen that does not scroll. Smaller or zoomed windows switch to normal scrolling. The breakpoint is the `fit` variant in `app/globals.css`.
+The home page scrolls, from the hero to the project folder, two working demos, services, process and contact. The pay demo runs `lib/pay.ts`, a port of SuweldoPulse's pay rules, and the timetable demo runs `lib/solver.ts`. The Work, project and About pages mark their root with `data-fit`: from 1024 × 688 up each is a single screen that does not scroll. Smaller or zoomed windows switch to normal scrolling. The breakpoint is the `fit` variant in `app/globals.css`.
+
+## Motion
+
+Animations follow the visitor's reduced-motion setting, and the "Motion on" switch turns them off for good on that browser. The glowing words are drawn with WebGL in `components/motion/LightField.tsx`; without WebGL they fall back to a still gradient.
