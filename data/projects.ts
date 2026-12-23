@@ -388,3 +388,11 @@ export function getNeighbors(slug: string): { previous: Project; next: Project }
   const at = (i: number) => projects[(i + projects.length) % projects.length] as Project;
   return { previous: at(index - 1), next: at(index + 1) };
 }
+
+/** Link preview image. Phone-only projects use the site's own preview. */
+export function getShareImage(project: Project) {
+  const screen = project.screens.find(({ device }) => device === "desktop");
+  return screen
+    ? { url: `/og/${project.slug}.jpg`, width: 1200, height: 630, alt: screen.alt }
+    : { url: "/opengraph-image", width: 1200, height: 630, alt: project.name };
+}
