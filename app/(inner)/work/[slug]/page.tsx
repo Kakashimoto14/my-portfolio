@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Gallery } from "@/components/Gallery";
 import { Tabs } from "@/components/Tabs";
-import { getNeighbors, getProject, projects } from "@/data/projects";
+import { getNeighbors, getProject, getShareImage, projects } from "@/data/projects";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -20,7 +20,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: project.name,
     description: project.summary,
     alternates: { canonical: `/work/${project.slug}` },
-    openGraph: { title: project.name, description: project.summary, type: "article" },
+    openGraph: {
+      title: project.name,
+      description: project.summary,
+      type: "article",
+      url: `/work/${project.slug}`,
+      images: [getShareImage(project)],
+    },
   };
 }
 

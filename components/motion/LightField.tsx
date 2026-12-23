@@ -5,7 +5,7 @@ import { useMotion } from "./useMotion";
 
 const vertex = "attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}";
 
-/* Folded noise mapped to a ramp from deep violet through orchid to a warm edge. */
+/* Folded noise mapped to a ramp from black iron through cold steel to molten orange. */
 const fragment = `
 precision mediump float;
 uniform vec2 size; uniform vec2 pointer; uniform float time; uniform float press;
@@ -14,10 +14,10 @@ float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
  return mix(mix(hash(i),hash(i+vec2(1.,0.)),f.x),mix(hash(i+vec2(0.,1.)),hash(i+vec2(1.,1.)),f.x),f.y);}
 float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<4;i++){v+=a*noise(p);p=p*2.03+7.1;a*=.5;}return v;}
 vec3 ramp(float t){
- vec3 c=mix(vec3(.10,.03,.27),vec3(.36,.10,.96),smoothstep(.0,.38,t));
- c=mix(c,vec3(.80,.42,1.),smoothstep(.36,.62,t));
- c=mix(c,vec3(1.,.62,.48),smoothstep(.60,.80,t));
- return mix(c,vec3(1.,.93,.84),smoothstep(.80,1.,t));}
+ vec3 c=mix(vec3(.09,.10,.12),vec3(.30,.34,.39),smoothstep(.0,.34,t));
+ c=mix(c,vec3(.66,.71,.77),smoothstep(.32,.58,t));
+ c=mix(c,vec3(1.,.36,.05),smoothstep(.60,.74,t));
+ return mix(c,vec3(1.,.80,.42),smoothstep(.80,1.,t));}
 void main(){
  vec2 uv=gl_FragCoord.xy/size; float ratio=size.x/size.y;
  vec2 p=vec2(uv.x*ratio,uv.y)*1.35; float t=time*.09;

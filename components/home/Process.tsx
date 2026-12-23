@@ -28,7 +28,7 @@ export function Process({ steps }: { steps: readonly { name: string; body: strin
           </span>
           <div>
             <h3 className="display text-[clamp(1.75rem,1.3rem+1.6vw,2.75rem)]">{step.name}</h3>
-            <p className="mt-3 max-w-[42ch] text-lg text-[#564c6b]">{step.body}</p>
+            <p className="mt-3 max-w-[42ch] text-lg text-[#474d56]">{step.body}</p>
           </div>
         </li>
       ))}

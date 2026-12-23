@@ -8,7 +8,6 @@ export const site = {
     "Freelance web, systems and app developer in Rizal, Philippines. Booking, payroll, point of sale and scheduling software for web and Android. Open to projects and internships.",
   location: "Rizal, Philippines",
   email: "obsangayuleen@gmail.com",
-  phone: { display: "0967 854 8292", href: "tel:+639678548292" },
   github: "https://github.com/Kakashimoto14",
   facebook: "https://www.facebook.com/aarnobs/",
   /** Set to "/resume.pdf" once the file is in public/. The link stays hidden until then. */

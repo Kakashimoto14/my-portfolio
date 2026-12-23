@@ -9,7 +9,7 @@ export function MotionToggle({ className = "" }: { className?: string }) {
       type="button"
       aria-pressed={on}
       onClick={() => setMotion(!on)}
-      className={`glass border-line text-paper inline-flex min-h-11 cursor-pointer items-center gap-3 rounded-full border px-4 text-sm font-medium transition-colors hover:border-[#6d5f8f] ${className}`}
+      className={`glass border-line text-paper inline-flex min-h-11 cursor-pointer items-center gap-3 rounded-md border px-4 text-sm font-medium transition-colors hover:border-edge ${className}`}
     >
       <span aria-hidden="true" className={`equalizer ${on ? "is-on" : ""}`}>
         <i />

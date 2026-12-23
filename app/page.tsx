@@ -51,7 +51,6 @@ const panels = services.flatMap(({ name, body, proof, screen }) => {
 
 const footerLinks = [
   { label: site.email, href: `mailto:${site.email}` },
-  { label: site.phone.display, href: site.phone.href },
   { label: "GitHub", href: site.github },
   { label: "Facebook", href: site.facebook },
 ];
@@ -76,7 +75,7 @@ export default function HomePage() {
           <h2 id="demo-title" className="headline">
             <span>don&rsquo;t take my word for it.</span> <span className="lit">run it.</span>
           </h2>
-          <p className="mt-6 max-w-[54ch] text-lg text-[#564c6b]">
+          <p className="mt-6 max-w-[54ch] text-lg text-[#474d56]">
             Two small pieces of logic from my projects, working right here in the page. Move things around and see if you
             can break them.
           </p>

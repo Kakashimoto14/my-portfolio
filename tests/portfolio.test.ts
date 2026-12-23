@@ -1,7 +1,7 @@
 import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { archiveOrder, heroApps, services } from "../data/home";
-import { getNeighbors, getProject, projects } from "../data/projects";
+import { getNeighbors, getProject, getShareImage, projects } from "../data/projects";
 import { buildMailto, validateContact } from "../lib/contact";
 import { calculatePay } from "../lib/pay";
 import { createRateLimiter } from "../lib/rate-limit";
@@ -15,6 +15,13 @@ describe("project data", () => {
       for (const screen of project.screens) expect(existsSync(`public${screen.src}`), screen.src).toBe(true);
       for (const index of project.cover) expect(project.screens[index], project.slug).toBeDefined();
       for (const link of project.links) expect(link.href).toMatch(/^https:\/\//);
+    }
+  });
+
+  it("has a link preview image for every project", () => {
+    for (const project of projects) {
+      const { url } = getShareImage(project);
+      if (url !== "/opengraph-image") expect(existsSync(`public${url}`), url).toBe(true);
     }
   });
 
