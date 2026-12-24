@@ -41,7 +41,7 @@ export const services = [
     name: "apis & automation",
     body: "The part nobody sees: databases, sign-in, notifications, scheduling logic and the rules that keep bad data out.",
     proof: ["classsync", "attendo"],
-    screen: { slug: "classsync", index: 2 },
+    screen: { slug: "classsync", index: 3 },
   },
 ] as const;
 

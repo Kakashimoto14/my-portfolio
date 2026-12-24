@@ -127,13 +127,15 @@ export const projects: Project[] = [
       { label: "Source", href: "https://github.com/Kakashimoto14/ClassSync" },
     ],
     screens: [
+      desktop("classsync-landing", "Landing page", "ClassSync landing page with the headline about zero clashes and a sign-in button"),
       desktop("classsync-student", "Student home", "ClassSync student home with the class in progress and today's schedule"),
       desktop("classsync-admin", "Term setup", "ClassSync administrator checklist for setting up an academic term"),
       desktop("classsync-rooms", "Room utilization", "ClassSync report of room utilization by building and room type"),
       desktop("classsync-teacher", "Teacher day", "ClassSync teacher dashboard with the current class and room actions"),
       phone("classsync-mobile", "Mobile", "ClassSync student home on a phone", 360, 800),
+      phone("classsync-landing-mobile", "Landing on phone", "ClassSync landing page on a phone"),
     ],
-    cover: [0, 4],
+    cover: [0, 6],
   },
   {
     slug: "comport",
