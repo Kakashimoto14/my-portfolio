@@ -4,7 +4,7 @@ export const heroApps = [
   { slug: "classsync", screen: 6 },
   { slug: "klipzu", screen: 0 },
   { slug: "ironpulse", screen: 1 },
-  { slug: "attendo", screen: 3 },
+  { slug: "attendo", screen: 4 },
   { slug: "laine", screen: 0 },
 ] as const;
 

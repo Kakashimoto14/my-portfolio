@@ -324,7 +324,7 @@ export const projects: Project[] = [
     problem:
       "Paper attendance takes class time, and a static QR code can be photographed and shared with someone who is not in the room.",
     solution:
-      "An instructor portal and an installable student portal. The QR code rotates during the session, and finalized records can be corrected and exported to Excel.",
+      "Instructors see today's classes, open a session and watch names appear as students scan. The QR code changes every 30 seconds, and saved records can be corrected and exported to Excel. The demo runs the real instructor app on sample data, with no account.",
     engineering: [
       {
         title: "Codes that go stale",
@@ -347,16 +347,18 @@ export const projects: Project[] = [
     ],
     stack: ["React", "JavaScript", "Vite", "PWA", "Python", "FastAPI", "Firebase", "Flutter", "Dart", "Android", "Vercel"],
     links: [
+      { label: "Try the demo", href: "https://attendo-jade.vercel.app/demo/dashboard.html" },
       { label: "Open the site", href: "https://attendo-jade.vercel.app" },
       { label: "Source", href: "https://github.com/Kakashimoto14/attendo" },
     ],
     screens: [
-      desktop("attendo-session", "Live session", "Attendo class page with an active attendance QR code", 1440, 1014),
-      desktop("attendo-classes", "Classes", "Attendo instructor view of three class sections"),
-      desktop("attendo-log", "Attendance log", "Attendo log of finalized attendance sessions", 1440, 959),
-      phone("attendo-student", "Student", "Attendo student portal listing enrolled classes on a phone"),
+      desktop("attendo-front", "Front page", "Attendo front page styled as a yellow paper attendance sheet with handwritten names"),
+      desktop("attendo-checkin", "Live check-in", "Attendo class page with an active QR code and 13 of 24 sample students checked in"),
+      desktop("attendo-today", "Classes", "Attendo instructor view with today's classes and three class sections"),
+      desktop("attendo-records", "Attendance log", "Attendo log of saved attendance sessions with present and absent counts"),
+      phone("attendo-phone", "Mobile", "Attendo front page on a phone"),
     ],
-    cover: [1, 3],
+    cover: [0, 4],
   },
   {
     slug: "cafe-pos",
