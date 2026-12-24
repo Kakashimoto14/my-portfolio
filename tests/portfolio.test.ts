@@ -27,7 +27,10 @@ describe("project data", () => {
 
   it("only points the home page at projects that exist", () => {
     for (const slug of services.flatMap((s) => [...s.proof])) expect(getProject(slug), slug).toBeDefined();
-    for (const { slug, screen } of heroApps) expect(getProject(slug)?.screens[screen]?.device, slug).toBe("phone");
+    for (const app of heroApps) {
+      if ("href" in app) expect(existsSync(`public${app.src}`), app.name).toBe(true);
+      else expect(getProject(app.slug)?.screens[app.screen]?.device, app.slug).toBe("phone");
+    }
     for (const { screen } of services) expect(getProject(screen.slug)?.screens[screen.index]).toBeDefined();
     expect([...archiveOrder].sort()).toEqual(projects.map((p) => p.slug).sort());
   });

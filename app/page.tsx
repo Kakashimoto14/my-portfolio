@@ -25,10 +25,13 @@ const person = {
   sameAs: [site.github],
 };
 
-const apps = heroApps.flatMap(({ slug, screen }) => {
-  const project = getProject(slug);
-  const image = project?.screens[screen];
-  return project && image ? [{ slug, name: project.name, kind: project.kind, src: image.src }] : [];
+const apps = heroApps.flatMap((app) => {
+  if ("href" in app) return [app];
+  const project = getProject(app.slug);
+  const image = project?.screens[app.screen];
+  return project && image
+    ? [{ name: project.name, kind: project.kind, src: image.src, href: `/work/${app.slug}` }]
+    : [];
 });
 
 const archive = archiveOrder.flatMap((slug) => getProject(slug) ?? []);

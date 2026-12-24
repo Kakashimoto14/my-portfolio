@@ -1,6 +1,13 @@
-/** Phone screens in the introduction, in order: project slug and screen index. */
+/** Phone screens in the introduction, in order: a project's slug and screen index, or an app without a project page. */
 export const heroApps = [
   { slug: "suweldopulse", screen: 0 },
+  { slug: "classsync", screen: 6 },
+  {
+    name: "Klipzu",
+    kind: "Video, MP3 and photo saver",
+    src: "/projects/klipzu-home.webp",
+    href: "https://klipzu.onrender.com",
+  },
   { slug: "ironpulse", screen: 1 },
   { slug: "attendo", screen: 3 },
   { slug: "laine", screen: 0 },

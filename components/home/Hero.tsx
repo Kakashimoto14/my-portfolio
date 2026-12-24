@@ -8,7 +8,7 @@ import { MotionToggle } from "@/components/motion/MotionToggle";
 import { useMotion } from "@/components/motion/useMotion";
 import { site } from "@/data/site";
 
-export type HeroApp = { slug: string; name: string; kind: string; src: string };
+export type HeroApp = { name: string; kind: string; src: string; href: string };
 
 const EDGE_LAYERS = 9;
 
@@ -123,7 +123,7 @@ export function Hero({ apps }: { apps: HeroApp[] }) {
           <span className="text-soft">{current.kind}</span>
         </p>
         <div className="mt-4 flex flex-wrap gap-2">
-          <Link href={`/work/${current.slug}`} className="button">
+          <Link href={current.href} className="button">
             Open it
           </Link>
           <button type="button" className="button cursor-pointer" onClick={() => setTurn((value) => value + 1)}>
