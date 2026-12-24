@@ -4,9 +4,9 @@ export const heroApps = [
   { slug: "classsync", screen: 6 },
   {
     name: "Klipzu",
-    kind: "Video, MP3 and photo saver",
-    src: "/projects/klipzu-home.webp",
-    href: "https://klipzu.onrender.com",
+    kind: "Video, music and photo saver",
+    src: "/projects/klipzu-android.webp",
+    href: "https://github.com/Kakashimoto14/Klipzu/releases/latest",
   },
   { slug: "ironpulse", screen: 1 },
   { slug: "attendo", screen: 3 },
