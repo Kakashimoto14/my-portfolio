@@ -58,11 +58,25 @@ export const steps = [
 /** What someone hiring usually wants to know, answered with work they can open. */
 export const evidence = [
   {
+    question: "what was your part?",
+    answer: "All of it. I made every project here on my own, from the first screen to the release.",
+    links: [{ label: "All nine projects", href: "/work" }],
+  },
+  {
+    question: "has anyone looked at it?",
+    answer:
+      "I showed ComPort and ClassSync to my teachers. They were impressed, and they think both could be used next semester because they deal with schedule conflicts.",
+    links: [
+      { label: "ComPort", href: "/work/comport" },
+      { label: "ClassSync", href: "/work/classsync" },
+    ],
+  },
+  {
     question: "does it ship?",
     answer: "Every product here has a live site or an Android release that you can open today.",
     links: [
       { label: "SuweldoPulse", href: "/work/suweldopulse" },
-      { label: "ComPort", href: "/work/comport" },
+      { label: "IronPulse", href: "/work/ironpulse" },
     ],
   },
   {

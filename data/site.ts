@@ -12,8 +12,7 @@ export const site = {
   facebook: "https://www.facebook.com/aarnobs/",
   /** Set to "/resume.pdf" once the file is in public/. The link stays hidden until then. */
   resume: null as string | null,
-  /** Set to your profile URL. The link stays hidden until then. */
-  linkedin: null as string | null,
+  linkedin: "https://www.linkedin.com/in/aaron-obsanga/",
 } as const;
 
 export const tabs = [

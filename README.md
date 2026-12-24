@@ -25,7 +25,7 @@ The build downloads the Archivo font from Google Fonts once and serves it from y
 | Link preview images, 1200 × 630, one per project plus `home.jpg` | `public/og/` |
 | Rows in the tools table | `lib/stack.ts` (the marks come from each project's `stack`) |
 
-`resume` and `linkedin` in `data/site.ts` are `null`, and their links stay hidden until you set them.
+`resume` in `data/site.ts` is `null`, and its link stays hidden until you set it.
 
 ## Contact form
 

@@ -22,7 +22,7 @@ const person = {
   alternateName: [site.name, site.alias],
   url: site.url,
   jobTitle: "Web, systems and app developer",
-  sameAs: [site.github],
+  sameAs: [site.linkedin, site.github],
 };
 
 const apps = heroApps.flatMap((app) => {
@@ -53,6 +53,7 @@ const panels = services.flatMap(({ name, body, proof, screen }) => {
 
 const footerLinks = [
   { label: site.email, href: `mailto:${site.email}` },
+  { label: "LinkedIn", href: site.linkedin },
   { label: "GitHub", href: site.github },
   { label: "Facebook", href: site.facebook },
 ];

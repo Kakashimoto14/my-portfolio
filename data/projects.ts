@@ -16,6 +16,8 @@ export type Project = {
   /** One sentence, shown beside the preview. */
   summary: string;
   status: string;
+  /** What people who saw it told Aaron, in his words. Not a quote. */
+  feedback?: string;
   problem: string;
   solution: string;
   /** The hard part, and how it was handled. */
@@ -97,6 +99,8 @@ export const projects: Project[] = [
     kind: "University scheduling system",
     summary: "Generates conflict-free class timetables with a constraint solver, then publishes them to students, teachers and admins.",
     status: "In active development",
+    feedback:
+      "I showed it to my teachers. They were impressed, and they think it could be used next semester because it deals with schedule conflicts.",
     problem:
       "Building a term timetable by hand means juggling rooms, instructors, sections and availability at the same time, and one late change can break the rest.",
     solution:
@@ -143,6 +147,8 @@ export const projects: Project[] = [
     kind: "Computer lab reservations",
     summary: "Students reserve a whole laboratory or a single PC, and staff approve requests against a published schedule.",
     status: "Live",
+    feedback:
+      "I showed it to my teachers. They were impressed, and they think it could be used next semester because it deals with schedule conflicts.",
     problem:
       "Lab bookings handled by hand lead to unclear availability, double bookings and records that are hard to trace.",
     solution:
@@ -301,8 +307,13 @@ export const projects: Project[] = [
       { label: "Get the APK", href: "https://github.com/Kakashimoto14/Klipzu/releases/latest" },
       { label: "Source", href: "https://github.com/Kakashimoto14/Klipzu" },
     ],
-    screens: [phone("klipzu-android", "Home", "Klipzu home screen with a paste link button and shortcuts to browse sites")],
-    cover: [0],
+    screens: [
+      phone("klipzu-android", "Home", "Klipzu home screen with a paste link button and shortcuts to browse sites"),
+      phone("klipzu-downloads", "Downloads", "Klipzu downloads list with two videos and one audio file"),
+      phone("klipzu-formats", "Formats", "Klipzu format picker with audio and video qualities and their sizes"),
+      phone("klipzu-settings", "Settings", "Klipzu sharing and clipboard settings"),
+    ],
+    cover: [1, 0, 2],
   },
   {
     slug: "attendo",

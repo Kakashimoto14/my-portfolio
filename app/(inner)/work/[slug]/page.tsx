@@ -59,6 +59,12 @@ export default async function ProjectPage({ params }: Props) {
         <h2 className="font-semibold">What it does</h2>
         <p className="text-soft mt-1">{project.solution}</p>
       </div>
+      {project.feedback && (
+        <div>
+          <h2 className="font-semibold">What my teachers thought</h2>
+          <p className="text-soft mt-1">{project.feedback}</p>
+        </div>
+      )}
       <div>
         <h2 className="font-semibold">Built with</h2>
         <p className="text-soft mt-1">{project.stack.join(", ")}</p>
@@ -101,7 +107,7 @@ export default async function ProjectPage({ params }: Props) {
         <div>
           <p className="text-accent">{project.kind}</p>
           <h1 className="display mt-1 text-[clamp(2.5rem,1.6rem+2.4vw,3.75rem)]">{project.name}</h1>
-          <p className="text-dim mt-2">{project.status}</p>
+          <p className="text-dim mt-2">Solo project. {project.status}</p>
         </div>
 
         <div className="flex flex-wrap gap-3">

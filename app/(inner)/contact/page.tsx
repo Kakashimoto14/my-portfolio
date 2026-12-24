@@ -14,9 +14,9 @@ export const metadata: Metadata = pageMetadata({
 
 const links = [
   { label: "Email", text: site.email, href: `mailto:${site.email}` },
+  { label: "LinkedIn", text: "aaron-obsanga", href: site.linkedin },
   { label: "GitHub", text: "Kakashimoto14", href: site.github },
   { label: "Facebook", text: "aarnobs", href: site.facebook },
-  ...(site.linkedin ? [{ label: "LinkedIn", text: site.name, href: site.linkedin }] : []),
 ];
 
 export default function ContactPage() {

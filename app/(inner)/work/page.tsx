@@ -19,7 +19,7 @@ export default function WorkPage() {
               nine products, <span className="lit">built end to end.</span>
             </h1>
             <p className="text-soft mt-4 max-w-[52ch] lg:mt-3">
-              Open a project to see its interface, how it is put together, and its source.
+              I made every one of these on my own. Open a project to see its interface, how it is put together, and its source.
             </p>
           </div>
         }
