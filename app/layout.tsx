@@ -3,6 +3,7 @@ import { Archivo } from "next/font/google";
 import { Header } from "@/components/Header";
 import { motionScript } from "@/components/motion/useMotion";
 import { site } from "@/data/site";
+import { homeShareImage } from "@/lib/metadata";
 import "./globals.css";
 
 const archivo = Archivo({
@@ -24,6 +25,7 @@ export const metadata: Metadata = {
     siteName: site.name,
     title: site.title,
     description: site.description,
+    images: [homeShareImage],
   },
   twitter: { card: "summary_large_image" },
 };

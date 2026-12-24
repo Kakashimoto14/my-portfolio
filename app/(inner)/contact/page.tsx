@@ -4,12 +4,13 @@ import { ContactForm } from "@/components/ContactForm";
 import { LightWord } from "@/components/motion/LightWord";
 import { MotionToggle } from "@/components/motion/MotionToggle";
 import { site } from "@/data/site";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Contact",
-  description: `Send a message to ${site.name}.`,
-  alternates: { canonical: "/contact" },
-};
+  description: `Start a freelance project or talk about an internship with ${site.name}.`,
+  path: "/contact",
+});
 
 const links = [
   { label: "Email", text: site.email, href: `mailto:${site.email}` },

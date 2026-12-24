@@ -225,42 +225,84 @@ export const projects: Project[] = [
     slug: "laine",
     name: "Laine",
     kind: "Private health tracker",
-    summary: "A cycle tracker that keeps health data encrypted on the phone, with predictions computed on the device.",
-    status: "Pre-release, v0.9",
+    summary: "A cycle tracker that keeps health data encrypted on the phone and shows how close its past predictions were.",
+    status: "Android pre-release, v0.14",
     problem:
       "Reproductive health data is among the most sensitive a phone can hold, yet many trackers send it to a server.",
     solution:
-      "An offline-first Flutter app with an encrypted database, on-device predictions shown as a range with a confidence label, and a one-page report to bring to a doctor.",
+      "An offline app with no account, ads or tracking. It shows the whole cycle on one dial, answers questions in English, Filipino and Taglish from a library on the phone, and makes a one-page report for a doctor. You can look around with sample data before entering anything.",
     engineering: [
       {
-        title: "Keys wrapped by the PIN",
-        body: "Each vault has a random 256-bit key, wrapped with a key derived from the PIN and kept in the Android Keystore. The raw key is never stored.",
+        title: "Predictions that admit doubt",
+        body: "The engine always gives an 80% range with a confidence label. Every build checks it against simulated cycles, to confirm that the ranges hold the real date about 80% of the time.",
       },
       {
-        title: "A decoy that is physically separate",
-        body: "The decoy PIN opens a different encrypted file, so real data is never decrypted during a decoy session.",
+        title: "Encrypted, with a real decoy",
+        body: "A random 256-bit key is wrapped with a key made from the PIN and kept in the Android Keystore. The decoy PIN opens a separate encrypted database, so the real one is never touched.",
       },
       {
-        title: "Privacy rules enforced by CI",
-        body: "The build fails if tracking packages, unexpected permissions or network calls appear outside the allowed files.",
+        title: "Privacy enforced by the build",
+        body: "Network code may exist in two files only, one for updates and one for the encrypted partner relay. The build fails if it appears anywhere else.",
       },
     ],
     system: [
-      { name: "Flutter interface", detail: "Today, calendar, insights and logger" },
-      { name: "Dart engine", detail: "Predictions and clinical rules, no network" },
-      { name: "Encrypted SQLite", detail: "Separate real and decoy vaults" },
-      { name: "Partner relay", detail: "Optional, receives only AES-256-GCM ciphertext" },
+      { name: "Flutter interface", detail: "Today, calendar, insights, Ask Laine and partner view" },
+      { name: "Dart engine", detail: "Predictions and ranges, no network and no Flutter code" },
+      { name: "Encrypted SQLite", detail: "Separate real and decoy databases" },
+      { name: "Partner relay on Supabase", detail: "Optional, receives only end-to-end encrypted data" },
     ],
-    stack: ["Flutter", "Dart", "SQLite", "Kotlin", "Android", "GitHub Actions"],
+    stack: ["Flutter", "Dart", "Riverpod", "Drift", "SQLite", "Kotlin", "Supabase", "Android", "GitHub Actions"],
     links: [
       { label: "Get the APK", href: "https://github.com/Kakashimoto14/Laine/releases" },
       { label: "Source", href: "https://github.com/Kakashimoto14/Laine" },
     ],
     screens: [
-      phone("laine-today", "Today, design", "Laine today screen design with the next period estimate", 596, 1290),
-      phone("laine-calendar", "Calendar, design", "Laine calendar design with logged and predicted days", 596, 1290),
+      phone("laine-today", "Today", "Laine today screen with the whole cycle on one dial and a ball of yarn on the current day"),
+      phone("laine-calendar", "Calendar", "Laine calendar in the dark theme with logged, fertile and predicted days"),
+      phone("laine-insights", "Insights", "Laine insights comparing each past prediction with the day the period came"),
+      phone("laine-ask", "Ask Laine", "Ask Laine answering a question about cramps in Filipino, with sources"),
+      phone("laine-partner", "Partner view", "Laine partner view with what was shared and ways to help"),
+      phone("laine-welcome", "First run", "Laine welcome screen with an example dial and a sample data option"),
     ],
-    cover: [0, 1],
+    cover: [1, 0, 2],
+  },
+  {
+    slug: "klipzu",
+    name: "Klipzu",
+    kind: "Video, music and photo saver",
+    summary: "An Android app that saves your own videos, music and photos from a link, with a player and editor built in.",
+    status: "Android release, v1.5",
+    problem:
+      "Saving a clip you made or have permission to use often means ad-heavy sites, extra watermarks and lower quality.",
+    solution:
+      "Paste or share a link and Klipzu downloads it on the phone in the best quality available, with no ads or account. The queue can pause, resume and survive closing the app. A library, a player, an audio mixer and a trimmer work on the files afterwards.",
+    engineering: [
+      {
+        title: "Downloads run on the phone",
+        body: "yt-dlp, ffmpeg and aria2c are bundled in the app. Some sites block cloud servers, which the web version depends on, so the app uses the phone's own connection.",
+      },
+      {
+        title: "Updates it can trust",
+        body: "Before installing an update, Klipzu checks the APK against the release checksum and confirms that it is newer and signed with the same key.",
+      },
+      {
+        title: "Links are untrusted input",
+        body: "The web service resolves each link first and refuses private or local addresses, so it can't be used to reach the server's own network.",
+      },
+    ],
+    system: [
+      { name: "Kotlin and Jetpack Compose app", detail: "Home, downloads, library and settings" },
+      { name: "Download queue", detail: "Saved in a Room database, with pause, resume and retry" },
+      { name: "Media engine", detail: "yt-dlp, ffmpeg and aria2c on the device" },
+      { name: "Web version", detail: "FastAPI service with rate limits and a 15-minute file lifetime" },
+    ],
+    stack: ["Kotlin", "Jetpack Compose", "Room", "Android", "Python", "FastAPI", "PWA", "Docker", "GitHub Actions"],
+    links: [
+      { label: "Get the APK", href: "https://github.com/Kakashimoto14/Klipzu/releases/latest" },
+      { label: "Source", href: "https://github.com/Kakashimoto14/Klipzu" },
+    ],
+    screens: [phone("klipzu-android", "Home", "Klipzu home screen with a paste link button and shortcuts to browse sites")],
+    cover: [0],
   },
   {
     slug: "attendo",
@@ -376,7 +418,6 @@ export const projects: Project[] = [
 ];
 
 export const alsoBuilt = [
-  { name: "Klipzu", note: "Media saver, FastAPI and Kotlin", href: "https://github.com/Kakashimoto14/Klipzu" },
   { name: "Auto-tidy", note: "Downloads sorter for Windows", href: "https://github.com/Kakashimoto14/Auto-Tidy" },
   { name: "Rogelio Catering", note: "Business website", href: "https://rogelio-catering-website.vercel.app" },
 ] as const;
@@ -391,10 +432,7 @@ export function getNeighbors(slug: string): { previous: Project; next: Project }
   return { previous: at(index - 1), next: at(index + 1) };
 }
 
-/** Link preview image. Phone-only projects use the site's own preview. */
+/** Link preview image, one per project. */
 export function getShareImage(project: Project) {
-  const screen = project.screens.find(({ device }) => device === "desktop");
-  return screen
-    ? { url: `/og/${project.slug}.jpg`, width: 1200, height: 630, alt: screen.alt }
-    : { url: "/opengraph-image", width: 1200, height: 630, alt: project.name };
+  return { url: `/og/${project.slug}.jpg`, width: 1200, height: 630, alt: `${project.name}, ${project.kind.toLowerCase()}` };
 }

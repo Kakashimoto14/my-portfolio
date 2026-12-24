@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Gallery } from "@/components/Gallery";
 import { Tabs } from "@/components/Tabs";
+import { site } from "@/data/site";
 import { getNeighbors, getProject, getShareImage, projects } from "@/data/projects";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -24,6 +25,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title: project.name,
       description: project.summary,
       type: "article",
+      locale: "en_PH",
+      siteName: site.name,
       url: `/work/${project.slug}`,
       images: [getShareImage(project)],
     },
@@ -34,6 +37,17 @@ export default async function ProjectPage({ params }: Props) {
   const project = getProject((await params).slug);
   if (!project) notFound();
   const { previous, next } = getNeighbors(project.slug);
+
+  const work = {
+    "@context": "https://schema.org",
+    "@type": "CreativeWork",
+    name: project.name,
+    description: project.summary,
+    url: `${site.url}/work/${project.slug}`,
+    image: `${site.url}${getShareImage(project).url}`,
+    keywords: project.stack.join(", "),
+    author: { "@type": "Person", name: site.name, url: site.url },
+  };
 
   const overview = (
     <div className="grid gap-5">
@@ -82,6 +96,7 @@ export default async function ProjectPage({ params }: Props) {
       data-fit
       className="fit:min-h-0 fit:grid-rows-[auto_minmax(0,1fr)_auto] grid flex-1 content-start gap-x-10 gap-y-7 lg:grid-cols-[9fr_minmax(24rem,6fr)] lg:gap-y-5"
     >
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(work) }} />
       <div className="flex flex-col gap-5 lg:col-start-2 lg:row-start-1">
         <div>
           <p className="text-accent">{project.kind}</p>

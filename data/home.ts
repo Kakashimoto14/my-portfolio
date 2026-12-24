@@ -1,13 +1,8 @@
-/** Phone screens in the introduction, in order: a project's slug and screen index, or an app without a project page. */
+/** Phone screens in the introduction, in order: project slug and screen index. */
 export const heroApps = [
   { slug: "suweldopulse", screen: 0 },
   { slug: "classsync", screen: 6 },
-  {
-    name: "Klipzu",
-    kind: "Video, music and photo saver",
-    src: "/projects/klipzu-android.webp",
-    href: "https://github.com/Kakashimoto14/Klipzu/releases/latest",
-  },
+  { slug: "klipzu", screen: 0 },
   { slug: "ironpulse", screen: 1 },
   { slug: "attendo", screen: 3 },
   { slug: "laine", screen: 0 },
@@ -20,9 +15,10 @@ export const archiveOrder = [
   "comport",
   "ironpulse",
   "cafe-pos",
+  "laine",
+  "klipzu",
   "attendo",
   "dcart",
-  "laine",
 ] as const;
 
 export const services = [
@@ -41,7 +37,7 @@ export const services = [
   {
     name: "android apps",
     body: "Installable apps that keep working without a signal and keep their data on the phone.",
-    proof: ["suweldopulse", "ironpulse", "laine"],
+    proof: ["suweldopulse", "ironpulse", "laine", "klipzu"],
     screen: { slug: "ironpulse", index: 0 },
   },
   {
@@ -57,4 +53,37 @@ export const steps = [
   { name: "agree on the scope", body: "We settle what gets built, the price and the timeline before any code." },
   { name: "watch it take shape", body: "You get a working preview link early, so changes happen while they are cheap." },
   { name: "launch and hand over", body: "It goes live on your domain, and you get the source and a walkthrough." },
+] as const;
+
+/** What someone hiring usually wants to know, answered with work they can open. */
+export const evidence = [
+  {
+    question: "does it ship?",
+    answer: "Every product here has a live site or an Android release that you can open today.",
+    links: [
+      { label: "SuweldoPulse", href: "/work/suweldopulse" },
+      { label: "ComPort", href: "/work/comport" },
+    ],
+  },
+  {
+    question: "is there a real backend?",
+    answer: "ClassSync builds timetables with a constraint solver behind a FastAPI gateway. D'Cart runs on Express, Prisma and PostgreSQL.",
+    links: [
+      { label: "ClassSync", href: "/work/classsync" },
+      { label: "D'Cart", href: "/work/dcart" },
+    ],
+  },
+  {
+    question: "is it tested?",
+    answer: "Laine's build checks prediction ranges, accessibility and privacy rules. Klipzu's releases are built and signed by GitHub Actions.",
+    links: [
+      { label: "Laine", href: "/work/laine" },
+      { label: "Klipzu", href: "/work/klipzu" },
+    ],
+  },
+  {
+    question: "can i read the code?",
+    answer: "Yes. The source of every project here is public, and so is the source of this site.",
+    links: [{ label: "GitHub", href: "https://github.com/Kakashimoto14" }],
+  },
 ] as const;

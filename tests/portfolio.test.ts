@@ -1,9 +1,10 @@
 import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { archiveOrder, heroApps, services } from "../data/home";
+import { archiveOrder, evidence, heroApps, services } from "../data/home";
 import { getNeighbors, getProject, getShareImage, projects } from "../data/projects";
 import { buildMailto, validateContact } from "../lib/contact";
 import { calculatePay } from "../lib/pay";
+import { homeShareImage } from "../lib/metadata";
 import { createRateLimiter } from "../lib/rate-limit";
 import { classes, clashingIds, solve } from "../lib/solver";
 import { projectsUsing, stackGroups } from "../lib/stack";
@@ -19,17 +20,16 @@ describe("project data", () => {
   });
 
   it("has a link preview image for every project", () => {
-    for (const project of projects) {
-      const { url } = getShareImage(project);
-      if (url !== "/opengraph-image") expect(existsSync(`public${url}`), url).toBe(true);
-    }
+    for (const { url } of [homeShareImage, ...projects.map(getShareImage)]) expect(existsSync(`public${url}`), url).toBe(true);
   });
 
   it("only points the home page at projects that exist", () => {
     for (const slug of services.flatMap((s) => [...s.proof])) expect(getProject(slug), slug).toBeDefined();
     for (const app of heroApps) {
-      if ("href" in app) expect(existsSync(`public${app.src}`), app.name).toBe(true);
-      else expect(getProject(app.slug)?.screens[app.screen]?.device, app.slug).toBe("phone");
+      expect(getProject(app.slug)?.screens[app.screen]?.device, app.slug).toBe("phone");
+    }
+    for (const { href } of evidence.flatMap((item) => [...item.links])) {
+      if (href.startsWith("/work/")) expect(getProject(href.slice(6)), href).toBeDefined();
     }
     for (const { screen } of services) expect(getProject(screen.slug)?.screens[screen.index]).toBeDefined();
     expect([...archiveOrder].sort()).toEqual(projects.map((p) => p.slug).sort());

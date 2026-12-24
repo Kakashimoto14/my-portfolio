@@ -9,7 +9,7 @@ import { Services } from "@/components/home/Services";
 import { SolverDemo } from "@/components/home/SolverDemo";
 import { LightWord } from "@/components/motion/LightWord";
 import { MotionToggle } from "@/components/motion/MotionToggle";
-import { archiveOrder, heroApps, services, steps } from "@/data/home";
+import { archiveOrder, evidence, heroApps, services, steps } from "@/data/home";
 import { getProject } from "@/data/projects";
 import { site } from "@/data/site";
 
@@ -26,7 +26,6 @@ const person = {
 };
 
 const apps = heroApps.flatMap((app) => {
-  if ("href" in app) return [app];
   const project = getProject(app.slug);
   const image = project?.screens[app.screen];
   return project && image
@@ -107,6 +106,47 @@ export default function HomePage() {
         </div>
       </section>
 
+      <section aria-labelledby="hiring-title" className="band">
+        <div className="page">
+          <h2 id="hiring-title" className="headline">
+            <span>hiring an intern?</span> <span className="lit">check the work first.</span>
+          </h2>
+          <p className="text-soft mt-6 max-w-[56ch] text-lg">
+            I&rsquo;m a third-year BSIT student at Colegio de Montalban, TESDA CSS NC II certified, and based in{" "}
+            {site.location}.
+          </p>
+          <dl className="evidence">
+            {evidence.map((item) => (
+              <div key={item.question}>
+                <dt className="display text-3xl lg:text-4xl">{item.question}</dt>
+                <dd>
+                  <p className="text-soft max-w-[56ch] text-lg">{item.answer}</p>
+                  <p className="mt-2 flex flex-wrap gap-x-6">
+                    {item.links.map((link) => (
+                      <Link
+                        key={link.href}
+                        href={link.href}
+                        className="decoration-accent inline-flex min-h-11 items-center font-medium underline underline-offset-4 hover:decoration-2"
+                      >
+                        {link.label}
+                      </Link>
+                    ))}
+                  </p>
+                </dd>
+              </div>
+            ))}
+          </dl>
+          <div className="mt-10 flex flex-wrap gap-3">
+            <Link href="/contact?for=internship" className="button button-solid button-lg">
+              Talk about an internship
+            </Link>
+            <Link href="/about" className="button button-lg">
+              See what I use
+            </Link>
+          </div>
+        </div>
+      </section>
+
       <section aria-labelledby="start-title" className="closing">
         <LightWord word="BUILD" />
         <div className="page closing-copy">
@@ -122,13 +162,6 @@ export default function HomePage() {
             </Link>
             <CopyEmail email={site.email} />
           </div>
-          <p className="text-soft mt-8 max-w-[56ch]">
-            Hiring an intern? I&rsquo;m a third-year BSIT student at Colegio de Montalban and TESDA CSS NC II certified.{" "}
-            <Link href="/contact?for=internship" className="text-paper underline decoration-edge underline-offset-4 hover:decoration-current">
-              Talk about an internship
-            </Link>
-            .
-          </p>
         </div>
         <footer className="page border-line text-soft flex flex-wrap items-center gap-x-7 border-t pt-3 pb-5">
           <span className="text-paper mr-auto inline-flex min-h-11 items-center">{site.fullName}</span>

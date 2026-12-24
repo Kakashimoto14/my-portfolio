@@ -2,13 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { projects } from "@/data/projects";
 import { site } from "@/data/site";
+import { pageMetadata } from "@/lib/metadata";
 import { projectsUsing, stackGroups } from "@/lib/stack";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "About",
   description: `${site.fullName}, BSIT student at Colegio de Montalban and TESDA CSS NC II certified.`,
-  alternates: { canonical: "/about" },
-};
+  path: "/about",
+});
 
 const facts = [
   { term: "Studying", detail: "BS Information Technology, third year, Colegio de Montalban" },

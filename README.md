@@ -21,7 +21,8 @@ The build downloads the Archivo font from Google Fonts once and serves it from y
 | --- | --- |
 | Projects, screenshots, links | `data/projects.ts` and `public/projects/` |
 | Name, email, social links, resume | `data/site.ts` |
-| Hero phones, folder order, services and steps on the home page | `data/home.ts` |
+| Hero phones, folder order, services, steps and hiring answers on the home page | `data/home.ts` |
+| Link preview images, 1200 × 630, one per project plus `home.jpg` | `public/og/` |
 | Rows in the tools table | `lib/stack.ts` (the marks come from each project's `stack`) |
 
 `resume` and `linkedin` in `data/site.ts` are `null`, and their links stay hidden until you set them.
